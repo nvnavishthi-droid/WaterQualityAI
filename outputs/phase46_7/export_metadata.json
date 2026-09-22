@@ -1,0 +1,19 @@
+{
+    "project": "WaterQualityAI",
+    "phase": "46.7",
+    "number_of_lakes": 4,
+    "source_dataset": "outputs/phase46_1_validated_data.csv",
+    "cnn_dataset": "outputs/phase46_4/phase46_4_cnn_results.csv",
+    "insights_dataset": "outputs/phase46_6/lake_comparison_insights.csv",
+    "export_files": [
+        "water_quality_ai_multi_lake_data.csv",
+        "water_quality_ai_multi_lake_data.json",
+        "lake_summary.csv"
+    ],
+    "processing": {
+        "gee_rerun": false,
+        "sentinel_download": false,
+        "cnn_rerun": false,
+        "artificial_water_quality_score": false
+    }
+}

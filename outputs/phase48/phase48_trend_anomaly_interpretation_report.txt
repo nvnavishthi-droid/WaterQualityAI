@@ -1,0 +1,158 @@
+PHASE 48 - TREND & ANOMALY INTERPRETATION REPORT
+======================================================================
+
+Purpose
+This phase interprets the temporal behavior of Sentinel-2 remote-sensing indicators generated during Phase 47.
+The interpretation is descriptive and does not assign direct laboratory water-quality measurements or pollution labels.
+
+DATASET SUMMARY
+----------------------------------------------------------------------
+Historical observations: 24
+Lakes analyzed: 4
+Observation changes: 20
+Unusual temporal variations: 41
+Indicators analyzed: 7
+
+LAKE-BY-LAKE INTERPRETATION
+----------------------------------------------------------------------
+
+Lake: Chembarambakkam Lake
+Observation period: 2025-02-03 to 2025-10-31
+Number of observations: 6
+Water Area %: 26.231793 -> 27.390993 (Increase)
+NDWI: -0.202971 -> -0.233982 (Decrease)
+MNDWI: -0.078005 -> -0.140982 (Decrease)
+Unusual temporal variations: 12
+Moderate variations: 12
+High variations: 0
+Maximum absolute Z-score: 1.7466
+
+Lake: Puzhal Lake
+Observation period: 2025-01-04 to 2025-09-08
+Number of observations: 6
+Water Area %: 31.004229 -> 24.921493 (Decrease)
+NDWI: -0.187800 -> -0.231568 (Decrease)
+MNDWI: -0.026641 -> -0.182175 (Decrease)
+Unusual temporal variations: 9
+Moderate variations: 9
+High variations: 0
+Maximum absolute Z-score: 1.6992
+
+Lake: Poondi Lake
+Observation period: 2025-02-03 to 2025-10-31
+Number of observations: 6
+Water Area %: 1.768620 -> 4.479473 (Increase)
+NDWI: -0.510247 -> -0.516714 (Decrease)
+MNDWI: -0.431871 -> -0.380637 (Increase)
+Unusual temporal variations: 11
+Moderate variations: 11
+High variations: 0
+Maximum absolute Z-score: 1.7565
+
+Lake: Sholavaram Lake
+Observation period: 2025-01-04 to 2025-09-08
+Number of observations: 6
+Water Area %: 15.631420 -> 8.737936 (Decrease)
+NDWI: -0.301560 -> -0.394912 (Decrease)
+MNDWI: -0.124117 -> -0.321479 (Decrease)
+Unusual temporal variations: 9
+Moderate variations: 9
+High variations: 0
+Maximum absolute Z-score: 1.7313
+
+INDICATOR-LEVEL INTERPRETATION
+----------------------------------------------------------------------
+
+Indicator: Water Area %
+- Chembarambakkam Lake: Increase, change = 1.159201, unusual changes = 2
+- Puzhal Lake: Decrease, change = -6.082736, unusual changes = 2
+- Poondi Lake: Increase, change = 2.710853, unusual changes = 1
+- Sholavaram Lake: Decrease, change = -6.893484, unusual changes = 2
+
+Indicator: NDWI
+- Chembarambakkam Lake: Decrease, change = -0.031011, unusual changes = 1
+- Puzhal Lake: Decrease, change = -0.043769, unusual changes = 2
+- Poondi Lake: Decrease, change = -0.006467, unusual changes = 2
+- Sholavaram Lake: Decrease, change = -0.093352, unusual changes = 2
+
+Indicator: MNDWI
+- Chembarambakkam Lake: Decrease, change = -0.062977, unusual changes = 1
+- Puzhal Lake: Decrease, change = -0.155534, unusual changes = 1
+- Poondi Lake: Increase, change = 0.051235, unusual changes = 1
+- Sholavaram Lake: Decrease, change = -0.197362, unusual changes = 1
+
+Indicator: B3 Green
+- Chembarambakkam Lake: Decrease, change = -20.625309, unusual changes = 2
+- Puzhal Lake: Decrease, change = -3179.959706, unusual changes = 1
+- Poondi Lake: Increase, change = 216.025312, unusual changes = 2
+- Sholavaram Lake: Decrease, change = -4018.971821, unusual changes = 1
+
+Indicator: B4 Red
+- Chembarambakkam Lake: Increase, change = 4.394238, unusual changes = 2
+- Puzhal Lake: Decrease, change = -2833.694966, unusual changes = 1
+- Poondi Lake: Increase, change = 238.738183, unusual changes = 2
+- Sholavaram Lake: Decrease, change = -3539.527877, unusual changes = 1
+
+Indicator: B8 NIR
+- Chembarambakkam Lake: Increase, change = 13.386999, unusual changes = 2
+- Puzhal Lake: Decrease, change = -2804.333186, unusual changes = 1
+- Poondi Lake: Increase, change = 85.669360, unusual changes = 2
+- Sholavaram Lake: Decrease, change = -3602.180678, unusual changes = 1
+
+Indicator: B11 SWIR
+- Chembarambakkam Lake: Increase, change = 73.373389, unusual changes = 2
+- Puzhal Lake: Decrease, change = -1771.323257, unusual changes = 1
+- Poondi Lake: Increase, change = 7.490662, unusual changes = 1
+- Sholavaram Lake: Decrease, change = -2000.112933, unusual changes = 1
+
+STRONGEST DETECTED TEMPORAL VARIATIONS
+----------------------------------------------------------------------
+- Poondi Lake | Water Area % | 2025-07-08 -> 2025-10-31 | change = 4.106842 | Z = 1.7565 | Moderate
+- Poondi Lake | MNDWI | 2025-02-23 -> 2025-03-30 | change = -0.108721 | Z = 1.7479 | Moderate
+- Chembarambakkam Lake | MNDWI | 2025-07-08 -> 2025-10-31 | change = 0.156921 | Z = 1.7466 | Moderate
+- Sholavaram Lake | B3 Green | 2025-01-04 -> 2025-03-15 | change = -4805.512956 | Z = 1.7313 | Moderate
+- Sholavaram Lake | B4 Red | 2025-01-04 -> 2025-03-15 | change = -4319.086058 | Z = 1.7225 | Moderate
+- Sholavaram Lake | B8 NIR | 2025-01-04 -> 2025-03-15 | change = -4388.547102 | Z = 1.7060 | Moderate
+- Puzhal Lake | B3 Green | 2025-01-04 -> 2025-03-15 | change = -3471.845122 | Z = 1.6992 | Moderate
+- Puzhal Lake | B4 Red | 2025-01-04 -> 2025-03-15 | change = -3135.521032 | Z = 1.6808 | Moderate
+- Sholavaram Lake | B11 SWIR | 2025-01-04 -> 2025-03-15 | change = -2876.236619 | Z = 1.6720 | Moderate
+- Puzhal Lake | B8 NIR | 2025-01-04 -> 2025-03-15 | change = -3105.109900 | Z = 1.6504 | Moderate
+- Chembarambakkam Lake | B11 SWIR | 2025-07-08 -> 2025-10-31 | change = -780.919093 | Z = 1.6075 | Moderate
+- Poondi Lake | B11 SWIR | 2025-03-30 -> 2025-05-09 | change = 2740.198516 | Z = 1.5897 | Moderate
+- Chembarambakkam Lake | NDWI | 2025-05-09 -> 2025-07-08 | change = -0.117130 | Z = 1.5873 | Moderate
+- Poondi Lake | B8 NIR | 2025-03-30 -> 2025-05-09 | change = 3177.138295 | Z = 1.5832 | Moderate
+- Poondi Lake | B4 Red | 2025-03-30 -> 2025-05-09 | change = 3118.221352 | Z = 1.5788 | Moderate
+- Poondi Lake | B3 Green | 2025-03-30 -> 2025-05-09 | change = 3388.004238 | Z = 1.5774 | Moderate
+- Puzhal Lake | B11 SWIR | 2025-01-04 -> 2025-03-15 | change = -2142.197817 | Z = 1.5669 | Moderate
+- Chembarambakkam Lake | B4 Red | 2025-07-08 -> 2025-10-31 | change = -634.141686 | Z = 1.5394 | Moderate
+- Chembarambakkam Lake | B3 Green | 2025-07-08 -> 2025-10-31 | change = -594.198615 | Z = 1.5353 | Moderate
+- Chembarambakkam Lake | B8 NIR | 2025-07-08 -> 2025-10-31 | change = -572.993546 | Z = 1.4916 | Moderate
+
+CROSS-LAKE OBSERVATIONS
+----------------------------------------------------------------------
+Water Area %: largest observed temporal range was in Puzhal Lake (14.529718).
+NDWI: largest observed temporal range was in Puzhal Lake (0.148411).
+MNDWI: largest observed temporal range was in Sholavaram Lake (0.275219).
+B3 Green: largest observed temporal range was in Sholavaram Lake (4805.512956).
+B4 Red: largest observed temporal range was in Sholavaram Lake (4319.086058).
+B8 NIR: largest observed temporal range was in Sholavaram Lake (4388.547102).
+B11 SWIR: largest observed temporal range was in Poondi Lake (2932.283852).
+
+SCIENTIFIC INTERPRETATION AND LIMITATIONS
+----------------------------------------------------------------------
+1. The results describe temporal variation in Sentinel-2 remote-sensing indicators.
+2. Water Area % represents the proportion of the analysis region identified using the implemented water-detection methodology.
+3. NDWI and MNDWI are spectral indices and are not direct measurements of laboratory water quality.
+4. Changes in NDWI, MNDWI, spectral bands, or water area do not independently confirm pollution.
+5. Unusual temporal variations may be influenced by seasonality, water-level changes, vegetation, atmospheric conditions, acquisition conditions, sensor effects, and other environmental factors.
+6. No causal relationship between an observed change and a specific environmental event is established.
+7. Direct parameters such as pH, dissolved oxygen, BOD, COD, heavy metals, and microbial contamination require suitable ground-truth or laboratory data.
+8. The temporal dataset analyzed here covers observations collected during 2025.
+
+FUTURE SCIENTIFIC EXTENSION
+----------------------------------------------------------------------
+A validated water-quality proxy model could be developed in a later phase only if synchronized field or laboratory measurements are available.
+Such a model should be trained and evaluated using appropriate ground-truth measurements and independent validation data.
+Without such ground truth, the current system should remain a remote-sensing monitoring and temporal-analysis system rather than a direct laboratory water-quality prediction system.
+
+Phase 48 completed successfully.

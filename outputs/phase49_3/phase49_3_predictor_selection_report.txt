@@ -1,0 +1,123 @@
+PHASE 49.3 - FEATURE REDUNDANCY & PREDICTOR SELECTION
+======================================================================
+
+Purpose:
+Identify redundant remote-sensing features and establish a conservative candidate predictor set for possible future supervised modeling.
+
+IMPORTANT SCIENTIFIC LIMITATION
+----------------------------------------------------------------------
+The current WaterQualityAI dataset contains no laboratory or field water-quality target measurements.
+Therefore, the selected features are NOT proven predictors of pH, dissolved oxygen, BOD, COD, turbidity, heavy metals, or other laboratory water-quality parameters.
+The selection is a remote-sensing feature preparation step for possible future validation.
+
+DATASET SUMMARY
+----------------------------------------------------------------------
+Observations: 24
+Lakes: 4
+Original features: 11
+Candidate features: 7
+
+HIGH-CORRELATION FEATURE PAIRS
+----------------------------------------------------------------------
+A pair is considered highly correlated when |Pearson r| >= 0.80.
+
+- B3 Green <-> B4 Red: r = 0.9994
+- B4 Red <-> B8 NIR: r = 0.9991
+- B3 Green <-> B8 NIR: r = 0.9982
+- B8 NIR <-> B11 SWIR: r = 0.9694
+- B4 Red <-> B11 SWIR: r = 0.9668
+- B3 Green <-> B11 SWIR: r = 0.9604
+- Water Area % <-> NDWI: r = 0.9351
+- NDWI Min <-> MNDWI Min: r = 0.9151
+- NDWI <-> MNDWI: r = 0.8675
+- Water Area % <-> MNDWI: r = 0.8644
+
+FEATURE GROUPS
+----------------------------------------------------------------------
+
+Water Extent:
+  - Water Area %
+
+NDWI Family:
+  - NDWI
+  - NDWI Min
+  - NDWI Max
+
+MNDWI Family:
+  - MNDWI
+  - MNDWI Min
+  - MNDWI Max
+
+Visible/NIR/SWIR Spectral Bands:
+  - B3 Green
+  - B4 Red
+  - B8 NIR
+  - B11 SWIR
+
+CANDIDATE REMOTE-SENSING PREDICTORS
+----------------------------------------------------------------------
+- Water Area %
+- NDWI
+- MNDWI
+- B3 Green
+- B4 Red
+- B8 NIR
+- B11 SWIR
+
+SELECTION RATIONALE
+----------------------------------------------------------------------
+- Water Area %: Represents estimated spatial water extent from the implemented water mask.
+- NDWI: Provides a primary green-NIR water-related spectral index.
+- MNDWI: Provides a complementary green-SWIR water-related spectral index.
+- B3 Green: Retains direct Sentinel-2 green-band information.
+- B4 Red: Retains direct Sentinel-2 red-band information.
+- B8 NIR: Retains direct Sentinel-2 near-infrared information.
+- B11 SWIR: Retains direct Sentinel-2 short-wave infrared information.
+
+SECONDARY FEATURES
+----------------------------------------------------------------------
+- NDWI Min
+- NDWI Max
+- MNDWI Min
+- MNDWI Max
+
+The minimum/maximum NDWI and MNDWI statistics are retained as secondary descriptive features rather than primary candidate predictors.
+
+REQUIREMENTS BEFORE FUTURE MODEL TRAINING
+----------------------------------------------------------------------
+- Obtain laboratory or field water-quality measurements.
+- Identify the target parameter to be modeled.
+- Record measurement dates and locations.
+- Match ground measurements with Sentinel-2 observations.
+- Verify measurement units and quality.
+- Create a sufficiently sized matched dataset.
+- Separate training and validation observations.
+- Evaluate the model using appropriate statistical metrics.
+- Compare predictions against independent ground-truth measurements.
+- Document uncertainty and limitations.
+
+SCIENTIFIC LIMITATIONS
+----------------------------------------------------------------------
+- Correlation does not establish causation.
+- Remote-sensing spectral features do not directly measure laboratory water-quality parameters.
+- A feature being retained as a candidate does not establish predictive validity.
+- Temporal changes in spectral indicators do not automatically represent pollution.
+- The current dataset contains observations from 2025 only.
+- The EuroSAT CNN remains a land-cover/context classifier and is not included as a water-quality predictor.
+
+CONCLUSION
+----------------------------------------------------------------------
+Phase 49.3 successfully identified feature redundancy and established a conservative candidate remote-sensing predictor set.
+The candidate set contains seven features:
+- Water Area %
+- NDWI
+- MNDWI
+- B3 Green
+- B4 Red
+- B8 NIR
+- B11 SWIR
+
+These features are ready for future validation against actual laboratory or field measurements.
+No unsupported water-quality prediction has been produced.
+
+Phase 49.3 completed successfully.

@@ -1,0 +1,243 @@
+WATERQUALITYAI - PHASE 47.4
+Temporal Change Analysis Report
+======================================================================
+
+Dataset:
+Validated Sentinel-2 observations collected during 2025.
+Total observations: 24
+Lakes analyzed: 4
+
+----------------------------------------------------------------------
+Chembarambakkam Lake
+----------------------------------------------------------------------
+Observations: 6
+First observation: 2025-02-03
+Last observation: 2025-10-31
+
+Water Area %:
+  First = 26.231793
+  Last = 27.390993
+  Change = 1.159201
+  Range = 3.036306
+  First-to-last direction = Increased
+
+NDWI:
+  First = -0.202971
+  Last = -0.233982
+  Change = -0.031011
+  Range = 0.117130
+  First-to-last direction = Decreased
+
+MNDWI:
+  First = -0.078005
+  Last = -0.140982
+  Change = -0.062977
+  Range = 0.219899
+  First-to-last direction = Decreased
+
+B3 Green:
+  First = 367.234834
+  Last = 346.609525
+  Change = -20.625309
+  Range = 628.685771
+  First-to-last direction = Decreased
+
+B4 Red:
+  First = 241.121275
+  Last = 245.515513
+  Change = 4.394238
+  Range = 658.846204
+  First-to-last direction = Increased
+
+B8 NIR:
+  First = 164.035295
+  Last = 177.422294
+  Change = 13.386999
+  Range = 608.197021
+  First-to-last direction = Increased
+
+B11 SWIR:
+  First = 97.935114
+  Last = 171.308503
+  Change = 73.373389
+  Range = 854.292482
+  First-to-last direction = Increased
+
+----------------------------------------------------------------------
+Puzhal Lake
+----------------------------------------------------------------------
+Observations: 6
+First observation: 2025-01-04
+Last observation: 2025-09-08
+
+Water Area %:
+  First = 31.004229
+  Last = 24.921493
+  Change = -6.082736
+  Range = 14.529718
+  First-to-last direction = Decreased
+
+NDWI:
+  First = -0.187800
+  Last = -0.231568
+  Change = -0.043769
+  Range = 0.148411
+  First-to-last direction = Decreased
+
+MNDWI:
+  First = -0.026641
+  Last = -0.182175
+  Change = -0.155534
+  Range = 0.258126
+  First-to-last direction = Decreased
+
+B3 Green:
+  First = 3974.518473
+  Last = 794.558766
+  Change = -3179.959706
+  Range = 3471.845122
+  First-to-last direction = Decreased
+
+B4 Red:
+  First = 3459.109833
+  Last = 625.414868
+  Change = -2833.694966
+  Range = 3135.521032
+  First-to-last direction = Decreased
+
+B8 NIR:
+  First = 3300.362851
+  Last = 496.029665
+  Change = -2804.333186
+  Range = 3105.109900
+  First-to-last direction = Decreased
+
+B11 SWIR:
+  First = 2277.732609
+  Last = 506.409352
+  Change = -1771.323257
+  Range = 2142.197817
+  First-to-last direction = Decreased
+
+----------------------------------------------------------------------
+Poondi Lake
+----------------------------------------------------------------------
+Observations: 6
+First observation: 2025-02-03
+Last observation: 2025-10-31
+
+Water Area %:
+  First = 1.768620
+  Last = 4.479473
+  Change = 2.710853
+  Range = 4.106842
+  First-to-last direction = Increased
+
+NDWI:
+  First = -0.510247
+  Last = -0.516714
+  Change = -0.006467
+  Range = 0.075593
+  First-to-last direction = Decreased
+
+MNDWI:
+  First = -0.431871
+  Last = -0.380637
+  Change = 0.051235
+  Range = 0.118291
+  First-to-last direction = Increased
+
+B3 Green:
+  First = 375.394552
+  Last = 591.419864
+  Change = 216.025312
+  Range = 3557.985606
+  First-to-last direction = Increased
+
+B4 Red:
+  First = 274.304210
+  Last = 513.042393
+  Change = 238.738183
+  Range = 3267.951953
+  First-to-last direction = Increased
+
+B8 NIR:
+  First = 207.511433
+  Last = 293.180793
+  Change = 85.669360
+  Range = 3264.813499
+  First-to-last direction = Increased
+
+B11 SWIR:
+  First = 264.496091
+  Last = 271.986753
+  Change = 7.490662
+  Range = 2932.283852
+  First-to-last direction = Increased
+
+----------------------------------------------------------------------
+Sholavaram Lake
+----------------------------------------------------------------------
+Observations: 6
+First observation: 2025-01-04
+Last observation: 2025-09-08
+
+Water Area %:
+  First = 15.631420
+  Last = 8.737936
+  Change = -6.893484
+  Range = 10.266327
+  First-to-last direction = Decreased
+
+NDWI:
+  First = -0.301560
+  Last = -0.394912
+  Change = -0.093352
+  Range = 0.124423
+  First-to-last direction = Decreased
+
+MNDWI:
+  First = -0.124117
+  Last = -0.321479
+  Change = -0.197362
+  Range = 0.275219
+  First-to-last direction = Decreased
+
+B3 Green:
+  First = 5453.024268
+  Last = 1434.052447
+  Change = -4018.971821
+  Range = 4805.512956
+  First-to-last direction = Decreased
+
+B4 Red:
+  First = 4767.791675
+  Last = 1228.263797
+  Change = -3539.527877
+  Range = 4319.086058
+  First-to-last direction = Decreased
+
+B8 NIR:
+  First = 4693.200102
+  Last = 1091.019424
+  Change = -3602.180678
+  Range = 4388.547102
+  First-to-last direction = Decreased
+
+B11 SWIR:
+  First = 3213.713312
+  Last = 1213.600379
+  Change = -2000.112933
+  Range = 2876.236619
+  First-to-last direction = Decreased
+
+======================================================================
+SCIENTIFIC INTERPRETATION LIMITATIONS
+======================================================================
+
+1. The analysis describes temporal variation in Sentinel-2 remote-sensing indicators.
+2. NDWI and MNDWI are spectral indices and are not direct laboratory measurements of water quality.
+3. Water Area %, NDWI, MNDWI, and spectral reflectance changes do not by themselves confirm pollution events.
+4. Temporal variation may be influenced by seasonality, water level, vegetation, atmospheric conditions, sensor effects, and other environmental factors.
+5. Direct parameters such as pH, DO, BOD, COD, heavy metals, and microbial contamination require appropriate ground-truth or laboratory measurements.
+6. The current analysis does not establish causation between temporal spectral changes and any particular environmental cause.

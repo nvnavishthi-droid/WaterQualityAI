@@ -1,0 +1,12 @@
+Feature Group,Feature
+Water Extent,Water Area %
+NDWI Family,NDWI
+NDWI Family,NDWI Min
+NDWI Family,NDWI Max
+MNDWI Family,MNDWI
+MNDWI Family,MNDWI Min
+MNDWI Family,MNDWI Max
+Visible/NIR/SWIR Spectral Bands,B3 Green
+Visible/NIR/SWIR Spectral Bands,B4 Red
+Visible/NIR/SWIR Spectral Bands,B8 NIR
+Visible/NIR/SWIR Spectral Bands,B11 SWIR

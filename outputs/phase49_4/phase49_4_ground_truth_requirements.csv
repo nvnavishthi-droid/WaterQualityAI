@@ -1,0 +1,11 @@
+Parameter,Type,Required,Unit
+pH,Chemical,Recommended,pH scale
+Dissolved Oxygen,Chemical,Recommended,mg/L
+BOD,Chemical,Recommended,mg/L
+COD,Chemical,Recommended,mg/L
+Turbidity,Physical,Recommended,NTU
+TDS,Physical/Chemical,Optional,mg/L
+Conductivity,Physical/Chemical,Optional,µS/cm
+Nitrate,Chemical,Optional,mg/L
+Phosphate,Chemical,Optional,mg/L
+Water Temperature,Physical,Optional,°C

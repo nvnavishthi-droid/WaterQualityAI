@@ -1,0 +1,12 @@
+Feature,Selection Status,Mean,Standard Deviation,Range,Reason
+Water Area %,Candidate,15.421228762939489,10.786611864112595,30.63159789854657,Retained as a representative or independent remote-sensing feature for future validation.
+NDWI,Candidate,-0.3222884836830835,0.1246507681828055,0.3625592711173208,Retained as a representative or independent remote-sensing feature for future validation.
+NDWI Min,Secondary,-0.863864073224723,0.0709976501488216,0.2255012028869286,Derived NDWI statistic retained as secondary information because NDWI itself is already included.
+NDWI Max,Secondary,0.861060234966851,0.2060155372763229,0.5575364667747165,Derived NDWI statistic retained as secondary information because NDWI itself is already included.
+MNDWI,Candidate,-0.274961543453493,0.1267642328219083,0.4722866835294941,Retained as a representative or independent remote-sensing feature for future validation.
+MNDWI Min,Secondary,-0.828963037139297,0.0947764143477556,0.3266357547655847,Derived MNDWI statistic retained as secondary information because MNDWI itself is already included.
+MNDWI Max,Secondary,0.7302402955426691,0.1801116907430701,0.6405793968219652,Derived MNDWI statistic retained as secondary information because MNDWI itself is already included.
+B3 Green,Candidate,1266.7300073543452,1322.2499839373213,5140.90189854591,Retained as a representative or independent remote-sensing feature for future validation.
+B4 Red,Candidate,1073.4105616988372,1184.1805737815905,4546.980680369049,Retained as a representative or independent remote-sensing feature for future validation.
+B8 NIR,Candidate,967.042011374199,1191.1408250317957,4550.981283057736,Retained as a representative or independent remote-sensing feature for future validation.
+B11 SWIR,Candidate,898.3579774757944,898.5891277906138,3115.778198365946,Retained as a representative or independent remote-sensing feature for future validation.

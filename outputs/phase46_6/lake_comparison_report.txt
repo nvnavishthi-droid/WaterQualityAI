@@ -1,0 +1,135 @@
+PHASE 46.6 - LAKE COMPARISON INSIGHTS
+=================================================================
+
+This report summarizes comparative remote-sensing observations for the validated lakes.
+
+Important scientific limitation:
+NDWI, MNDWI, and Sentinel-2 spectral bands are remote-sensing indicators. They do not directly measure laboratory parameters such as pH, DO, BOD, COD, heavy metals, or microbial contamination.
+
+CNN limitation:
+The EuroSAT CNN provides land-cover/context classification based on the available satellite image. It is not a pollution detector or direct water-quality classifier.
+
+=================================================================
+COMPARATIVE INSIGHTS
+=================================================================
+
+Lake: Puzhal Lake
+Category: Water Detection
+Metric: Water Area %
+Value: 22.37270193066211
+Insight: Puzhal Lake has the highest detected water-area percentage among the analyzed lakes (22.3727%).
+-----------------------------------------------------------------
+Lake: Poondi Lake
+Category: Water Detection
+Metric: Water Area %
+Value: 4.5503037395395545
+Insight: Poondi Lake has the lowest detected water-area percentage among the analyzed lakes (4.5503%).
+-----------------------------------------------------------------
+Lake: Poondi Lake
+Category: Spectral Index
+Metric: NDWI
+Value: 0.4315274419587504
+Insight: Poondi Lake has the highest mean NDWI among the analyzed lakes (0.431527).
+-----------------------------------------------------------------
+Lake: Sholavaram Lake
+Category: Spectral Index
+Metric: NDWI
+Value: 0.2754721024799375
+Insight: Sholavaram Lake has the lowest mean NDWI among the analyzed lakes (0.275472).
+-----------------------------------------------------------------
+Lake: Puzhal Lake
+Category: Spectral Index
+Metric: MNDWI
+Value: 0.6620310235026023
+Insight: Puzhal Lake has the highest mean MNDWI among the analyzed lakes (0.662031).
+-----------------------------------------------------------------
+Lake: Poondi Lake
+Category: Spectral Index
+Metric: MNDWI
+Value: 0.4833867599185045
+Insight: Poondi Lake has the lowest mean MNDWI among the analyzed lakes (0.483387).
+-----------------------------------------------------------------
+Lake: Sholavaram Lake
+Category: Spectral Band
+Metric: B3 Green
+Value: 748.3876856042868
+Insight: Sholavaram Lake has the highest mean B3 Green value (748.387686) among the analyzed lakes.
+-----------------------------------------------------------------
+Lake: Chembarambakkam Lake
+Category: Spectral Band
+Metric: B3 Green
+Value: 375.78592236628737
+Insight: Chembarambakkam Lake has the lowest mean B3 Green value (375.785922) among the analyzed lakes.
+-----------------------------------------------------------------
+Lake: Sholavaram Lake
+Category: Spectral Band
+Metric: B4 Red
+Value: 565.7799197665801
+Insight: Sholavaram Lake has the highest mean B4 Red value (565.779920) among the analyzed lakes.
+-----------------------------------------------------------------
+Lake: Chembarambakkam Lake
+Category: Spectral Band
+Metric: B4 Red
+Value: 276.0273712597816
+Insight: Chembarambakkam Lake has the lowest mean B4 Red value (276.027371) among the analyzed lakes.
+-----------------------------------------------------------------
+Lake: Sholavaram Lake
+Category: Spectral Band
+Metric: B8 NIR
+Value: 435.56522124594665
+Insight: Sholavaram Lake has the highest mean B8 NIR value (435.565221) among the analyzed lakes.
+-----------------------------------------------------------------
+Lake: Chembarambakkam Lake
+Category: Spectral Band
+Metric: B8 NIR
+Value: 207.18466696720725
+Insight: Chembarambakkam Lake has the lowest mean B8 NIR value (207.184667) among the analyzed lakes.
+-----------------------------------------------------------------
+Lake: Sholavaram Lake
+Category: Spectral Band
+Metric: B11 SWIR
+Value: 297.08998328411013
+Insight: Sholavaram Lake has the highest mean B11 SWIR value (297.089983) among the analyzed lakes.
+-----------------------------------------------------------------
+Lake: Puzhal Lake
+Category: Spectral Band
+Metric: B11 SWIR
+Value: 151.3153510521697
+Insight: Puzhal Lake has the lowest mean B11 SWIR value (151.315351) among the analyzed lakes.
+-----------------------------------------------------------------
+Lake: Puzhal Lake
+Category: Data Quality
+Metric: Cloud %
+Value: 0.854373
+Insight: Puzhal Lake has the highest reported cloud percentage in the selected Sentinel-2 observations.
+-----------------------------------------------------------------
+Lake: Chembarambakkam Lake
+Category: Data Quality
+Metric: Cloud %
+Value: 0.042959
+Insight: Chembarambakkam Lake has the lowest reported cloud percentage in the selected Sentinel-2 observations.
+-----------------------------------------------------------------
+Lake: Chembarambakkam Lake
+Category: CNN Context Classification
+Metric: Predicted Class
+Value: Residential
+Insight: The EuroSAT CNN predicted the contextual land-cover class 'Residential' for the available lake visualization with a confidence of 99.69%. This represents land-cover/context similarity and is not a direct water-quality or pollution classification.
+-----------------------------------------------------------------
+Lake: Puzhal Lake
+Category: CNN Context Classification
+Metric: Predicted Class
+Value: Residential
+Insight: The EuroSAT CNN predicted the contextual land-cover class 'Residential' for the available lake visualization with a confidence of 99.25%. This represents land-cover/context similarity and is not a direct water-quality or pollution classification.
+-----------------------------------------------------------------
+Lake: Poondi Lake
+Category: CNN Context Classification
+Metric: Predicted Class
+Value: Residential
+Insight: The EuroSAT CNN predicted the contextual land-cover class 'Residential' for the available lake visualization with a confidence of 87.82%. This represents land-cover/context similarity and is not a direct water-quality or pollution classification.
+-----------------------------------------------------------------
+Lake: Sholavaram Lake
+Category: CNN Context Classification
+Metric: Predicted Class
+Value: Residential
+Insight: The EuroSAT CNN predicted the contextual land-cover class 'Residential' for the available lake visualization with a confidence of 99.99%. This represents land-cover/context similarity and is not a direct water-quality or pollution classification.
+-----------------------------------------------------------------

@@ -1,0 +1,143 @@
+{
+    "phase": 41,
+    "description": "Multi-location CNN + Sentinel-2 + NDWI + MNDWI analysis",
+    "locations_analyzed": 4,
+    "results": [
+        {
+            "study_area": "Chembarambakkam Lake",
+            "latitude": 13.015,
+            "longitude": 80.06,
+            "buffer_km": 5,
+            "sentinel2": {
+                "image_id": "COPERNICUS/S2_SR_HARMONIZED/20251031T045839_20251031T050946_T44PLV",
+                "image_date": "2025-10-31",
+                "cloud_percentage": 0.042959,
+                "coverage_percentage": 100.0
+            },
+            "cnn": {
+                "predicted_class": "Residential",
+                "confidence_percent": 99.99796152114868,
+                "class_probabilities": {
+                    "AnnualCrop": 2.689707345419554e-27,
+                    "Forest": 1.511841163722505e-29,
+                    "HerbaceousVegetation": 9.41747839533491e-06,
+                    "Highway": 0.0006489864317700267,
+                    "Industrial": 0.001383184571750462,
+                    "Pasture": 5.216059692481147e-23,
+                    "PermanentCrop": 1.422709594578464e-08,
+                    "Residential": 99.99796295166016,
+                    "River": 5.998705004950367e-11,
+                    "SeaLake": 0.0
+                }
+            },
+            "water_analysis": {
+                "water_area_percentage": 21.385107949606425,
+                "mean_ndwi": 0.43098586043806675,
+                "mean_mndwi": 0.531889377436393,
+                "threshold": "NDWI > 0"
+            }
+        },
+        {
+            "study_area": "Puzhal Lake",
+            "latitude": 13.19,
+            "longitude": 80.17,
+            "buffer_km": 5,
+            "sentinel2": {
+                "image_id": "COPERNICUS/S2_SR_HARMONIZED/20250213T045829_20250213T050833_T44PMV",
+                "image_date": "2025-02-13",
+                "cloud_percentage": 0.854373,
+                "coverage_percentage": 100.0
+            },
+            "cnn": {
+                "predicted_class": "Residential",
+                "confidence_percent": 99.99690055847168,
+                "class_probabilities": {
+                    "AnnualCrop": 1.65822635576518e-20,
+                    "Forest": 2.0054505236240153e-21,
+                    "HerbaceousVegetation": 0.0017665200866758823,
+                    "Highway": 0.001266966573894024,
+                    "Industrial": 5.860874807694927e-05,
+                    "Pasture": 2.69946164624087e-14,
+                    "PermanentCrop": 1.3163365110813174e-05,
+                    "Residential": 99.99690246582031,
+                    "River": 1.0165367214653998e-08,
+                    "SeaLake": 2.981451579671018e-36
+                }
+            },
+            "water_analysis": {
+                "water_area_percentage": 22.37270193066211,
+                "mean_ndwi": 0.4023291922379469,
+                "mean_mndwi": 0.6620310235026023,
+                "threshold": "NDWI > 0"
+            }
+        },
+        {
+            "study_area": "Poondi Lake",
+            "latitude": 13.35,
+            "longitude": 79.92,
+            "buffer_km": 5,
+            "sentinel2": {
+                "image_id": "COPERNICUS/S2_SR_HARMONIZED/20251031T045839_20251031T050946_T44PLV",
+                "image_date": "2025-10-31",
+                "cloud_percentage": 0.042959,
+                "coverage_percentage": 100.0
+            },
+            "cnn": {
+                "predicted_class": "Residential",
+                "confidence_percent": 99.90204572677612,
+                "class_probabilities": {
+                    "AnnualCrop": 4.516403497561571e-16,
+                    "Forest": 2.367112345166237e-15,
+                    "HerbaceousVegetation": 0.07556641846895218,
+                    "Highway": 0.022146571427583694,
+                    "Industrial": 2.582726301625371e-05,
+                    "Pasture": 3.069705253877508e-11,
+                    "PermanentCrop": 0.0002079140831483528,
+                    "Residential": 99.90204620361328,
+                    "River": 3.6544645354297245e-07,
+                    "SeaLake": 2.5327974287902107e-30
+                }
+            },
+            "water_analysis": {
+                "water_area_percentage": 4.5503037395395545,
+                "mean_ndwi": 0.4315274419587504,
+                "mean_mndwi": 0.4833867599185045,
+                "threshold": "NDWI > 0"
+            }
+        },
+        {
+            "study_area": "Sholavaram Lake",
+            "latitude": 13.238,
+            "longitude": 80.163,
+            "buffer_km": 5,
+            "sentinel2": {
+                "image_id": "COPERNICUS/S2_SR_HARMONIZED/20250213T045829_20250213T050833_T44PMV",
+                "image_date": "2025-02-13",
+                "cloud_percentage": 0.854373,
+                "coverage_percentage": 100.0
+            },
+            "cnn": {
+                "predicted_class": "Residential",
+                "confidence_percent": 99.99673366546631,
+                "class_probabilities": {
+                    "AnnualCrop": 4.948647899405856e-22,
+                    "Forest": 1.0650397197436948e-22,
+                    "HerbaceousVegetation": 0.0009919711155816913,
+                    "Highway": 0.002129248110577464,
+                    "Industrial": 0.00014632217062171549,
+                    "Pasture": 3.488852212077414e-16,
+                    "PermanentCrop": 1.9428380255703814e-06,
+                    "Residential": 99.99673461914062,
+                    "River": 1.162398954868138e-09,
+                    "SeaLake": 0.0
+                }
+            },
+            "water_analysis": {
+                "water_area_percentage": 8.051471210527797,
+                "mean_ndwi": 0.2754721024799375,
+                "mean_mndwi": 0.49669837187537813,
+                "threshold": "NDWI > 0"
+            }
+        }
+    ]
+}

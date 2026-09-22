@@ -1,0 +1,19 @@
+WATERQUALITYAI - PHASE 47.2
+Historical Dataset Validation
+============================================================
+Input file: outputs/phase47_1/phase47_1_historical_data.csv
+Validated file: outputs/phase47_2/phase47_2_validated_historical_data.csv
+Total observations: 24
+Lakes found: 4
+Validation status: PASSED
+
+Observations per lake:
+  Chembarambakkam Lake: 6
+  Poondi Lake: 6
+  Puzhal Lake: 6
+  Sholavaram Lake: 6
+
+Scientific scope:
+The dataset contains temporal remote-sensing indicators.
+NDWI and MNDWI are spectral water-related indices and are not direct laboratory water-quality measurements.
+The dataset does not provide direct measurements of pH, DO, BOD, COD, heavy metals, or microbial contamination.

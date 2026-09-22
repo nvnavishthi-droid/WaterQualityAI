@@ -1,0 +1,228 @@
+{
+    "phase": 43,
+    "description": "Persistent multi-location Sentinel-2 RGB and water analysis",
+    "ndwi_threshold": 0.0,
+    "locations_processed": 4,
+    "results": [
+        {
+            "study_area": "Chembarambakkam Lake",
+            "latitude": 13.015,
+            "longitude": 80.06,
+            "buffer_km": 5.0,
+            "sentinel2": {
+                "collection": "COPERNICUS/S2_SR_HARMONIZED",
+                "image_id": "COPERNICUS/S2_SR_HARMONIZED/20251031T045839_20251031T050946_T44PLV",
+                "image_date": "2025-10-31",
+                "cloud_percentage": 0.042959,
+                "coverage_percentage": 100.0,
+                "selection_rule": "Coverage >= 90%, then lowest cloud cover"
+            },
+            "water_detection": {
+                "threshold": "NDWI > 0.0",
+                "water_pixels": 218560.29411764708,
+                "total_pixels": 1022021.0,
+                "water_area_percentage": 21.385107949606425
+            },
+            "indices": {
+                "NDWI": {
+                    "minimum": 0.0003277614014223218,
+                    "maximum": 1.0,
+                    "mean": 0.43098586043806675
+                },
+                "MNDWI": {
+                    "minimum": -0.5144945802873708,
+                    "maximum": 0.7694117647058824,
+                    "mean": 0.531889377436393
+                }
+            },
+            "spectral_bands": {
+                "B3_green": {
+                    "mean": 375.78592236628737
+                },
+                "B4_red": {
+                    "mean": 276.0273712597816
+                },
+                "B8_nir": {
+                    "mean": 207.18466696720725
+                },
+                "B11_swir": {
+                    "mean": 212.3114464667398
+                }
+            },
+            "outputs": {
+                "folder": "outputs/locations/Chembarambakkam_Lake",
+                "rgb_tif": "outputs/locations/Chembarambakkam_Lake/rgb.tif",
+                "rgb_png": "outputs/locations/Chembarambakkam_Lake/rgb.png",
+                "water_mask_tif": "outputs/locations/Chembarambakkam_Lake/water_mask.tif",
+                "water_mask_png": "outputs/locations/Chembarambakkam_Lake/water_mask.png",
+                "water_mask_display_tif": "outputs/locations/Chembarambakkam_Lake/water_mask_display.tif",
+                "water_mask_preview_tif": "outputs/locations/Chembarambakkam_Lake/water_mask_preview.tif"
+            }
+        },
+        {
+            "study_area": "Puzhal Lake",
+            "latitude": 13.19,
+            "longitude": 80.17,
+            "buffer_km": 5.0,
+            "sentinel2": {
+                "collection": "COPERNICUS/S2_SR_HARMONIZED",
+                "image_id": "COPERNICUS/S2_SR_HARMONIZED/20250213T045829_20250213T050833_T44PMV",
+                "image_date": "2025-02-13",
+                "cloud_percentage": 0.854373,
+                "coverage_percentage": 100.0,
+                "selection_rule": "Coverage >= 90%, then lowest cloud cover"
+            },
+            "water_detection": {
+                "threshold": "NDWI > 0.0",
+                "water_pixels": 228877.66274509815,
+                "total_pixels": 1023022.0,
+                "water_area_percentage": 22.37270193066211
+            },
+            "indices": {
+                "NDWI": {
+                    "minimum": 0.0004750593798235059,
+                    "maximum": 0.6629921197891235,
+                    "mean": 0.4023291922379469
+                },
+                "MNDWI": {
+                    "minimum": -0.24397413286302175,
+                    "maximum": 0.8214826021180031,
+                    "mean": 0.6620310235026023
+                }
+            },
+            "spectral_bands": {
+                "B3_green": {
+                    "mean": 616.1058184795501
+                },
+                "B4_red": {
+                    "mean": 415.5539350553634
+                },
+                "B8_nir": {
+                    "mean": 274.67511593315646
+                },
+                "B11_swir": {
+                    "mean": 151.3153510521697
+                }
+            },
+            "outputs": {
+                "folder": "outputs/locations/Puzhal_Lake",
+                "rgb_tif": "outputs/locations/Puzhal_Lake/rgb.tif",
+                "rgb_png": "outputs/locations/Puzhal_Lake/rgb.png",
+                "water_mask_tif": "outputs/locations/Puzhal_Lake/water_mask.tif",
+                "water_mask_png": "outputs/locations/Puzhal_Lake/water_mask.png",
+                "water_mask_display_tif": "outputs/locations/Puzhal_Lake/water_mask_display.tif",
+                "water_mask_preview_tif": "outputs/locations/Puzhal_Lake/water_mask_preview.tif"
+            }
+        },
+        {
+            "study_area": "Poondi Lake",
+            "latitude": 13.35,
+            "longitude": 79.92,
+            "buffer_km": 5.0,
+            "sentinel2": {
+                "collection": "COPERNICUS/S2_SR_HARMONIZED",
+                "image_id": "COPERNICUS/S2_SR_HARMONIZED/20251031T045839_20251031T050946_T44PLV",
+                "image_date": "2025-10-31",
+                "cloud_percentage": 0.042959,
+                "coverage_percentage": 100.0,
+                "selection_rule": "Coverage >= 90%, then lowest cloud cover"
+            },
+            "water_detection": {
+                "threshold": "NDWI > 0.0",
+                "water_pixels": 46596.156862745134,
+                "total_pixels": 1024023.0,
+                "water_area_percentage": 4.5503037395395545
+            },
+            "indices": {
+                "NDWI": {
+                    "minimum": 0.00035549234598875046,
+                    "maximum": 1.0,
+                    "mean": 0.4315274419587504
+                },
+                "MNDWI": {
+                    "minimum": -0.30720606826801516,
+                    "maximum": 0.9172202350536536,
+                    "mean": 0.4833867599185045
+                }
+            },
+            "spectral_bands": {
+                "B3_green": {
+                    "mean": 581.8062740173808
+                },
+                "B4_red": {
+                    "mean": 507.2691360559894
+                },
+                "B8_nir": {
+                    "mean": 286.10564777706117
+                },
+                "B11_swir": {
+                    "mean": 261.1570415636398
+                }
+            },
+            "outputs": {
+                "folder": "outputs/locations/Poondi_Lake",
+                "rgb_tif": "outputs/locations/Poondi_Lake/rgb.tif",
+                "rgb_png": "outputs/locations/Poondi_Lake/rgb.png",
+                "water_mask_tif": "outputs/locations/Poondi_Lake/water_mask.tif",
+                "water_mask_png": "outputs/locations/Poondi_Lake/water_mask.png",
+                "water_mask_display_tif": "outputs/locations/Poondi_Lake/water_mask_display.tif",
+                "water_mask_preview_tif": "outputs/locations/Poondi_Lake/water_mask_preview.tif"
+            }
+        },
+        {
+            "study_area": "Sholavaram Lake",
+            "latitude": 13.238,
+            "longitude": 80.163,
+            "buffer_km": 5.0,
+            "sentinel2": {
+                "collection": "COPERNICUS/S2_SR_HARMONIZED",
+                "image_id": "COPERNICUS/S2_SR_HARMONIZED/20250213T045829_20250213T050833_T44PMV",
+                "image_date": "2025-02-13",
+                "cloud_percentage": 0.854373,
+                "coverage_percentage": 100.0,
+                "selection_rule": "Coverage >= 90%, then lowest cloud cover"
+            },
+            "water_detection": {
+                "threshold": "NDWI > 0.0",
+                "water_pixels": 82450.60784313727,
+                "total_pixels": 1024044.0,
+                "water_area_percentage": 8.051471210527797
+            },
+            "indices": {
+                "NDWI": {
+                    "minimum": 0.0004952946910634637,
+                    "maximum": 0.6065573692321777,
+                    "mean": 0.2754721024799375
+                },
+                "MNDWI": {
+                    "minimum": -0.24397413286302175,
+                    "maximum": 0.7969723953695459,
+                    "mean": 0.49669837187537813
+                }
+            },
+            "spectral_bands": {
+                "B3_green": {
+                    "mean": 748.3876856042868
+                },
+                "B4_red": {
+                    "mean": 565.7799197665801
+                },
+                "B8_nir": {
+                    "mean": 435.56522124594665
+                },
+                "B11_swir": {
+                    "mean": 297.08998328411013
+                }
+            },
+            "outputs": {
+                "folder": "outputs/locations/Sholavaram_Lake",
+                "rgb_tif": "outputs/locations/Sholavaram_Lake/rgb.tif",
+                "rgb_png": "outputs/locations/Sholavaram_Lake/rgb.png",
+                "water_mask_tif": "outputs/locations/Sholavaram_Lake/water_mask.tif",
+                "water_mask_png": "outputs/locations/Sholavaram_Lake/water_mask.png",
+                "water_mask_display_tif": "outputs/locations/Sholavaram_Lake/water_mask_display.tif",
+                "water_mask_preview_tif": "outputs/locations/Sholavaram_Lake/water_mask_preview.tif"
+            }
+        }
+    ]
+}

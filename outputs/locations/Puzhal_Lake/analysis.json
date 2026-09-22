@@ -1,0 +1,55 @@
+{
+    "study_area": "Puzhal Lake",
+    "latitude": 13.19,
+    "longitude": 80.17,
+    "buffer_km": 5.0,
+    "sentinel2": {
+        "collection": "COPERNICUS/S2_SR_HARMONIZED",
+        "image_id": "COPERNICUS/S2_SR_HARMONIZED/20250213T045829_20250213T050833_T44PMV",
+        "image_date": "2025-02-13",
+        "cloud_percentage": 0.854373,
+        "coverage_percentage": 100.0,
+        "selection_rule": "Coverage >= 90%, then lowest cloud cover"
+    },
+    "water_detection": {
+        "threshold": "NDWI > 0.0",
+        "water_pixels": 228877.66274509815,
+        "total_pixels": 1023022.0,
+        "water_area_percentage": 22.37270193066211
+    },
+    "indices": {
+        "NDWI": {
+            "minimum": 0.0004750593798235059,
+            "maximum": 0.6629921197891235,
+            "mean": 0.4023291922379469
+        },
+        "MNDWI": {
+            "minimum": -0.24397413286302175,
+            "maximum": 0.8214826021180031,
+            "mean": 0.6620310235026023
+        }
+    },
+    "spectral_bands": {
+        "B3_green": {
+            "mean": 616.1058184795501
+        },
+        "B4_red": {
+            "mean": 415.5539350553634
+        },
+        "B8_nir": {
+            "mean": 274.67511593315646
+        },
+        "B11_swir": {
+            "mean": 151.3153510521697
+        }
+    },
+    "outputs": {
+        "folder": "outputs/locations/Puzhal_Lake",
+        "rgb_tif": "outputs/locations/Puzhal_Lake/rgb.tif",
+        "rgb_png": "outputs/locations/Puzhal_Lake/rgb.png",
+        "water_mask_tif": "outputs/locations/Puzhal_Lake/water_mask.tif",
+        "water_mask_png": "outputs/locations/Puzhal_Lake/water_mask.png",
+        "water_mask_display_tif": "outputs/locations/Puzhal_Lake/water_mask_display.tif",
+        "water_mask_preview_tif": "outputs/locations/Puzhal_Lake/water_mask_preview.tif"
+    }
+}

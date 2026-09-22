@@ -1,0 +1,8 @@
+streamlit
+earthengine-api
+tensorflow
+numpy
+pandas
+rasterio
+requests
+Pillow

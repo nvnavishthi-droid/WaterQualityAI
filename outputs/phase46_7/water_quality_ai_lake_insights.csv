@@ -1,0 +1,21 @@
+Lake,Category,Metric,Value,Insight
+Puzhal Lake,Water Detection,Water Area %,22.37270193066211,Puzhal Lake has the highest detected water-area percentage among the analyzed lakes (22.3727%).
+Poondi Lake,Water Detection,Water Area %,4.5503037395395545,Poondi Lake has the lowest detected water-area percentage among the analyzed lakes (4.5503%).
+Poondi Lake,Spectral Index,NDWI,0.4315274419587504,Poondi Lake has the highest mean NDWI among the analyzed lakes (0.431527).
+Sholavaram Lake,Spectral Index,NDWI,0.2754721024799375,Sholavaram Lake has the lowest mean NDWI among the analyzed lakes (0.275472).
+Puzhal Lake,Spectral Index,MNDWI,0.6620310235026023,Puzhal Lake has the highest mean MNDWI among the analyzed lakes (0.662031).
+Poondi Lake,Spectral Index,MNDWI,0.4833867599185045,Poondi Lake has the lowest mean MNDWI among the analyzed lakes (0.483387).
+Sholavaram Lake,Spectral Band,B3 Green,748.3876856042868,Sholavaram Lake has the highest mean B3 Green value (748.387686) among the analyzed lakes.
+Chembarambakkam Lake,Spectral Band,B3 Green,375.78592236628737,Chembarambakkam Lake has the lowest mean B3 Green value (375.785922) among the analyzed lakes.
+Sholavaram Lake,Spectral Band,B4 Red,565.7799197665801,Sholavaram Lake has the highest mean B4 Red value (565.779920) among the analyzed lakes.
+Chembarambakkam Lake,Spectral Band,B4 Red,276.0273712597816,Chembarambakkam Lake has the lowest mean B4 Red value (276.027371) among the analyzed lakes.
+Sholavaram Lake,Spectral Band,B8 NIR,435.56522124594665,Sholavaram Lake has the highest mean B8 NIR value (435.565221) among the analyzed lakes.
+Chembarambakkam Lake,Spectral Band,B8 NIR,207.18466696720725,Chembarambakkam Lake has the lowest mean B8 NIR value (207.184667) among the analyzed lakes.
+Sholavaram Lake,Spectral Band,B11 SWIR,297.08998328411013,Sholavaram Lake has the highest mean B11 SWIR value (297.089983) among the analyzed lakes.
+Puzhal Lake,Spectral Band,B11 SWIR,151.3153510521697,Puzhal Lake has the lowest mean B11 SWIR value (151.315351) among the analyzed lakes.
+Puzhal Lake,Data Quality,Cloud %,0.854373,Puzhal Lake has the highest reported cloud percentage in the selected Sentinel-2 observations.
+Chembarambakkam Lake,Data Quality,Cloud %,0.042959,Chembarambakkam Lake has the lowest reported cloud percentage in the selected Sentinel-2 observations.
+Chembarambakkam Lake,CNN Context Classification,Predicted Class,Residential,The EuroSAT CNN predicted the contextual land-cover class 'Residential' for the available lake visualization with a confidence of 99.69%. This represents land-cover/context similarity and is not a direct water-quality or pollution classification.
+Puzhal Lake,CNN Context Classification,Predicted Class,Residential,The EuroSAT CNN predicted the contextual land-cover class 'Residential' for the available lake visualization with a confidence of 99.25%. This represents land-cover/context similarity and is not a direct water-quality or pollution classification.
+Poondi Lake,CNN Context Classification,Predicted Class,Residential,The EuroSAT CNN predicted the contextual land-cover class 'Residential' for the available lake visualization with a confidence of 87.82%. This represents land-cover/context similarity and is not a direct water-quality or pollution classification.
+Sholavaram Lake,CNN Context Classification,Predicted Class,Residential,The EuroSAT CNN predicted the contextual land-cover class 'Residential' for the available lake visualization with a confidence of 99.99%. This represents land-cover/context similarity and is not a direct water-quality or pollution classification.

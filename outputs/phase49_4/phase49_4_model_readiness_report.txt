@@ -1,0 +1,146 @@
+PHASE 49.4 - GROUND-TRUTH DATASET REQUIREMENTS AND MODEL READINESS
+======================================================================
+
+PURPOSE
+----------------------------------------------------------------------
+Document the data requirements and current readiness for developing a validated remote-sensing water-quality proxy model.
+
+CURRENT STATUS
+----------------------------------------------------------------------
+Candidate remote-sensing predictors available: 7
+Laboratory/field ground-truth parameters available: 0
+Supervised water-quality model readiness: NOT READY
+
+CURRENT CANDIDATE REMOTE-SENSING FEATURES
+----------------------------------------------------------------------
+- Water Area %
+- NDWI
+- MNDWI
+- B3 Green
+- B4 Red
+- B8 NIR
+- B11 SWIR
+
+GROUND-TRUTH PARAMETERS
+----------------------------------------------------------------------
+- pH (pH scale) - Recommended
+- Dissolved Oxygen (mg/L) - Recommended
+- BOD (mg/L) - Recommended
+- COD (mg/L) - Recommended
+- Turbidity (NTU) - Recommended
+- TDS (mg/L) - Optional
+- Conductivity (µS/cm) - Optional
+- Nitrate (mg/L) - Optional
+- Phosphate (mg/L) - Optional
+- Water Temperature (°C) - Optional
+
+REQUIRED GROUND-TRUTH SAMPLE STRUCTURE
+----------------------------------------------------------------------
+- Sample ID: Unique identification of each ground-truth sample.
+- Lake / Location: Links the measurement to a specific study location.
+- Latitude: Supports spatial matching with satellite observations.
+- Longitude: Supports spatial matching with satellite observations.
+- Measurement Date: Required for temporal matching with Sentinel-2 imagery.
+- Measurement Time: Provides more precise temporal matching when available.
+- Parameter Value: Provides the actual laboratory or field target value.
+- Unit: Ensures measurements are interpreted consistently.
+- Measurement Method: Documents how the laboratory or field measurement was obtained.
+
+SENTINEL-2 / GROUND-TRUTH MATCHING
+----------------------------------------------------------------------
+Each laboratory or field measurement should be associated with a Sentinel-2 observation that is spatially and temporally appropriate.
+
+The matching process should consider:
+- Same lake or sampling location
+- Measurement date
+- Availability of a suitable Sentinel-2 acquisition
+- Cloud and coverage quality
+- Consistent remote-sensing preprocessing
+- Spatial relationship between sample location and satellite analysis region
+
+MODEL VALIDATION REQUIREMENTS
+----------------------------------------------------------------------
+- Matched Sentinel-2 observation: Connects each ground-truth sample to satellite features.
+- Training dataset: Used to learn the relationship between satellite features and measured target values.
+- Validation dataset: Used to evaluate model performance on unseen observations.
+- Independent test data: Provides an additional unbiased evaluation where sufficient data is available.
+- MAE: Measures average absolute prediction error.
+- RMSE: Measures prediction error with greater penalty for large errors.
+- R²: Describes explained variance between predictions and measured values.
+- Residual analysis: Checks systematic prediction errors.
+
+CURRENT READINESS
+----------------------------------------------------------------------
+
+Remote-sensing predictors
+  Status: Available
+  Evidence: 7 candidate predictors identified
+  Required Action: Can be used after ground-truth matching
+
+Laboratory / field target values
+  Status: Not available
+  Evidence: Phase 49.1 detected 0 ground-truth parameters
+  Required Action: Obtain measured water-quality observations
+
+Sample dates
+  Status: Not available for ground truth
+  Evidence: No ground-truth samples currently available
+  Required Action: Record measurement dates
+
+Sample locations
+  Status: Not available for ground truth
+  Evidence: No ground-truth samples currently available
+  Required Action: Record lake/location and coordinates
+
+Sentinel-2 matching
+  Status: Not performed
+  Evidence: No ground-truth observations to match
+  Required Action: Match samples with suitable Sentinel-2 observations
+
+Training dataset
+  Status: Not available
+  Evidence: No measured target variable
+  Required Action: Create matched training observations
+
+Validation dataset
+  Status: Not available
+  Evidence: No ground-truth target data
+  Required Action: Reserve independent observations
+
+Model evaluation
+  Status: Not possible
+  Evidence: No measured target values
+  Required Action: Evaluate using MAE, RMSE, R² and residual analysis
+
+REQUIRED NEXT STEPS FOR A VALIDATED MODEL
+----------------------------------------------------------------------
+1. Obtain real laboratory or field water-quality measurements.
+2. Select the target water-quality parameter or parameters.
+3. Standardize measurement units and quality-control records.
+4. Record sampling date and location.
+5. Match each sample with suitable Sentinel-2 observations.
+6. Extract the candidate remote-sensing predictors.
+7. Construct the matched dataset.
+8. Separate training and validation observations.
+9. Train an appropriate supervised regression model.
+10. Evaluate predictions using independent measured values.
+11. Document model uncertainty and limitations.
+
+METHODS THAT SHOULD NOT BE USED
+----------------------------------------------------------------------
+- Creating synthetic pH/DO/BOD/COD values and treating them as measurements.
+- Training a supervised model without measured target values.
+- Calling NDWI or MNDWI a direct laboratory water-quality measurement.
+- Calling spectral variation a confirmed pollution event.
+- Using EuroSAT land-cover classification as a water-quality target.
+- Reporting a fabricated water-quality score.
+
+SCIENTIFIC CONCLUSION
+----------------------------------------------------------------------
+WaterQualityAI currently has a valid remote-sensing feature dataset and a defined candidate predictor set.
+However, the project currently has no laboratory or field water-quality target measurements.
+Therefore, a scientifically validated supervised water-quality prediction model cannot currently be trained or evaluated.
+The existing system should remain a remote-sensing-based water monitoring, spectral analysis, and temporal variation analysis system until suitable ground-truth measurements are obtained.
+Once ground-truth data becomes available, the candidate predictors can be matched with measured parameters and used for validated model development.
+
+Phase 49.4 completed successfully.

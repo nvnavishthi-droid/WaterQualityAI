@@ -1,0 +1,55 @@
+{
+    "study_area": "Sholavaram Lake",
+    "latitude": 13.238,
+    "longitude": 80.163,
+    "buffer_km": 5.0,
+    "sentinel2": {
+        "collection": "COPERNICUS/S2_SR_HARMONIZED",
+        "image_id": "COPERNICUS/S2_SR_HARMONIZED/20250213T045829_20250213T050833_T44PMV",
+        "image_date": "2025-02-13",
+        "cloud_percentage": 0.854373,
+        "coverage_percentage": 100.0,
+        "selection_rule": "Coverage >= 90%, then lowest cloud cover"
+    },
+    "water_detection": {
+        "threshold": "NDWI > 0.0",
+        "water_pixels": 82450.60784313727,
+        "total_pixels": 1024044.0,
+        "water_area_percentage": 8.051471210527797
+    },
+    "indices": {
+        "NDWI": {
+            "minimum": 0.0004952946910634637,
+            "maximum": 0.6065573692321777,
+            "mean": 0.2754721024799375
+        },
+        "MNDWI": {
+            "minimum": -0.24397413286302175,
+            "maximum": 0.7969723953695459,
+            "mean": 0.49669837187537813
+        }
+    },
+    "spectral_bands": {
+        "B3_green": {
+            "mean": 748.3876856042868
+        },
+        "B4_red": {
+            "mean": 565.7799197665801
+        },
+        "B8_nir": {
+            "mean": 435.56522124594665
+        },
+        "B11_swir": {
+            "mean": 297.08998328411013
+        }
+    },
+    "outputs": {
+        "folder": "outputs/locations/Sholavaram_Lake",
+        "rgb_tif": "outputs/locations/Sholavaram_Lake/rgb.tif",
+        "rgb_png": "outputs/locations/Sholavaram_Lake/rgb.png",
+        "water_mask_tif": "outputs/locations/Sholavaram_Lake/water_mask.tif",
+        "water_mask_png": "outputs/locations/Sholavaram_Lake/water_mask.png",
+        "water_mask_display_tif": "outputs/locations/Sholavaram_Lake/water_mask_display.tif",
+        "water_mask_preview_tif": "outputs/locations/Sholavaram_Lake/water_mask_preview.tif"
+    }
+}

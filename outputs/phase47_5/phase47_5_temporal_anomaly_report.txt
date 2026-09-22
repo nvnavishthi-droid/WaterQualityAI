@@ -1,0 +1,252 @@
+PHASE 47.5 - TEMPORAL ANOMALY / UNUSUAL CHANGE ANALYSIS
+======================================================================
+
+Purpose:
+This analysis identifies statistically unusual temporal variations in Sentinel-2 remote-sensing indicators.
+The analysis does not classify observations as pollution events.
+
+Input:
+outputs/phase47_2/phase47_2_validated_historical_data.csv
+
+Indicators analyzed:
+- Water Area %
+- NDWI
+- MNDWI
+- B3 Green
+- B4 Red
+- B8 NIR
+- B11 SWIR
+
+Detection approach:
+Observation-to-observation changes were calculated for each lake.
+For each lake and indicator, the historical mean change and standard deviation of change were calculated.
+Absolute Z-scores were then used to identify unusually large changes relative to the lake's observed temporal variability.
+
+Classification:
+- Normal: absolute Z-score < 1
+- Moderate: absolute Z-score >= 1 and < 2
+- High: absolute Z-score >= 2
+
+IMPORTANT SCIENTIFIC INTERPRETATION:
+The detected unusual changes represent notable temporal variations in remote-sensing indicators.
+They should not be interpreted automatically as pollution events.
+Possible contributors to temporal variation include seasonality, water-level changes, vegetation changes, atmospheric conditions, image acquisition conditions, sensor-related effects, and other environmental factors.
+NDWI and MNDWI are spectral indices and are not direct laboratory measurements of water quality.
+Direct assessment of parameters such as pH, dissolved oxygen, BOD, COD, heavy metals, or microbial contamination requires appropriate ground-truth or laboratory measurements.
+No causal relationship between detected changes and a specific environmental cause is established by this analysis.
+
+LAKE SUMMARY
+----------------------------------------------------------------------
+
+Lake: Chembarambakkam Lake
+Total indicator changes: 35
+Normal changes: 23
+Moderate changes: 12
+High changes: 0
+Maximum absolute Z-score: 1.7466
+
+Lake: Puzhal Lake
+Total indicator changes: 35
+Normal changes: 26
+Moderate changes: 9
+High changes: 0
+Maximum absolute Z-score: 1.6992
+
+Lake: Poondi Lake
+Total indicator changes: 35
+Normal changes: 24
+Moderate changes: 11
+High changes: 0
+Maximum absolute Z-score: 1.7565
+
+Lake: Sholavaram Lake
+Total indicator changes: 35
+Normal changes: 26
+Moderate changes: 9
+High changes: 0
+Maximum absolute Z-score: 1.7313
+
+STRONGEST DETECTED TEMPORAL VARIATIONS
+----------------------------------------------------------------------
+
+Lake: Poondi Lake
+Indicator: Water Area %
+Period: 2025-07-08 -> 2025-10-31
+Previous value: 0.372632
+Current value: 4.479473
+Absolute change: 4.106842
+Absolute Z-score: 1.7565
+Classification: Moderate
+
+Lake: Poondi Lake
+Indicator: MNDWI
+Period: 2025-02-23 -> 2025-03-30
+Previous value: -0.390207
+Current value: -0.498928
+Absolute change: -0.108721
+Absolute Z-score: 1.7479
+Classification: Moderate
+
+Lake: Chembarambakkam Lake
+Indicator: MNDWI
+Period: 2025-07-08 -> 2025-10-31
+Previous value: -0.297903
+Current value: -0.140982
+Absolute change: 0.156921
+Absolute Z-score: 1.7466
+Classification: Moderate
+
+Lake: Sholavaram Lake
+Indicator: B3 Green
+Period: 2025-01-04 -> 2025-03-15
+Previous value: 5453.024268
+Current value: 647.511312
+Absolute change: -4805.512956
+Absolute Z-score: 1.7313
+Classification: Moderate
+
+Lake: Sholavaram Lake
+Indicator: B4 Red
+Period: 2025-01-04 -> 2025-03-15
+Previous value: 4767.791675
+Current value: 448.705617
+Absolute change: -4319.086058
+Absolute Z-score: 1.7225
+Classification: Moderate
+
+Lake: Sholavaram Lake
+Indicator: B8 NIR
+Period: 2025-01-04 -> 2025-03-15
+Previous value: 4693.200102
+Current value: 304.653000
+Absolute change: -4388.547102
+Absolute Z-score: 1.7060
+Classification: Moderate
+
+Lake: Puzhal Lake
+Indicator: B3 Green
+Period: 2025-01-04 -> 2025-03-15
+Previous value: 3974.518473
+Current value: 502.673350
+Absolute change: -3471.845122
+Absolute Z-score: 1.6992
+Classification: Moderate
+
+Lake: Puzhal Lake
+Indicator: B4 Red
+Period: 2025-01-04 -> 2025-03-15
+Previous value: 3459.109833
+Current value: 323.588801
+Absolute change: -3135.521032
+Absolute Z-score: 1.6808
+Classification: Moderate
+
+Lake: Sholavaram Lake
+Indicator: B11 SWIR
+Period: 2025-01-04 -> 2025-03-15
+Previous value: 3213.713312
+Current value: 337.476693
+Absolute change: -2876.236619
+Absolute Z-score: 1.6720
+Classification: Moderate
+
+Lake: Puzhal Lake
+Indicator: B8 NIR
+Period: 2025-01-04 -> 2025-03-15
+Previous value: 3300.362851
+Current value: 195.252951
+Absolute change: -3105.109900
+Absolute Z-score: 1.6504
+Classification: Moderate
+
+Lake: Chembarambakkam Lake
+Indicator: B11 SWIR
+Period: 2025-07-08 -> 2025-10-31
+Previous value: 952.227595
+Current value: 171.308503
+Absolute change: -780.919093
+Absolute Z-score: 1.6075
+Classification: Moderate
+
+Lake: Poondi Lake
+Indicator: B11 SWIR
+Period: 2025-03-30 -> 2025-05-09
+Previous value: 456.581427
+Current value: 3196.779942
+Absolute change: 2740.198516
+Absolute Z-score: 1.5897
+Classification: Moderate
+
+Lake: Chembarambakkam Lake
+Indicator: NDWI
+Period: 2025-05-09 -> 2025-07-08
+Previous value: -0.166403
+Current value: -0.283533
+Absolute change: -0.117130
+Absolute Z-score: 1.5873
+Classification: Moderate
+
+Lake: Poondi Lake
+Indicator: B8 NIR
+Period: 2025-03-30 -> 2025-05-09
+Previous value: 295.186637
+Current value: 3472.324931
+Absolute change: 3177.138295
+Absolute Z-score: 1.5832
+Classification: Moderate
+
+Lake: Poondi Lake
+Indicator: B4 Red
+Period: 2025-03-30 -> 2025-05-09
+Previous value: 424.034811
+Current value: 3542.256163
+Absolute change: 3118.221352
+Absolute Z-score: 1.5788
+Classification: Moderate
+
+Lake: Poondi Lake
+Indicator: B3 Green
+Period: 2025-03-30 -> 2025-05-09
+Previous value: 545.375920
+Current value: 3933.380158
+Absolute change: 3388.004238
+Absolute Z-score: 1.5774
+Classification: Moderate
+
+Lake: Puzhal Lake
+Indicator: B11 SWIR
+Period: 2025-01-04 -> 2025-03-15
+Previous value: 2277.732609
+Current value: 135.534792
+Absolute change: -2142.197817
+Absolute Z-score: 1.5669
+Classification: Moderate
+
+Lake: Chembarambakkam Lake
+Indicator: B4 Red
+Period: 2025-07-08 -> 2025-10-31
+Previous value: 879.657198
+Current value: 245.515513
+Absolute change: -634.141686
+Absolute Z-score: 1.5394
+Classification: Moderate
+
+Lake: Chembarambakkam Lake
+Indicator: B3 Green
+Period: 2025-07-08 -> 2025-10-31
+Previous value: 940.808140
+Current value: 346.609525
+Absolute change: -594.198615
+Absolute Z-score: 1.5353
+Classification: Moderate
+
+Lake: Chembarambakkam Lake
+Indicator: B8 NIR
+Period: 2025-07-08 -> 2025-10-31
+Previous value: 750.415840
+Current value: 177.422294
+Absolute change: -572.993546
+Absolute Z-score: 1.4916
+Classification: Moderate
+
+Phase 47.5 completed.

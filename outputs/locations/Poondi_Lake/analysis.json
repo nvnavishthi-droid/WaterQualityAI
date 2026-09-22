@@ -1,0 +1,55 @@
+{
+    "study_area": "Poondi Lake",
+    "latitude": 13.35,
+    "longitude": 79.92,
+    "buffer_km": 5.0,
+    "sentinel2": {
+        "collection": "COPERNICUS/S2_SR_HARMONIZED",
+        "image_id": "COPERNICUS/S2_SR_HARMONIZED/20251031T045839_20251031T050946_T44PLV",
+        "image_date": "2025-10-31",
+        "cloud_percentage": 0.042959,
+        "coverage_percentage": 100.0,
+        "selection_rule": "Coverage >= 90%, then lowest cloud cover"
+    },
+    "water_detection": {
+        "threshold": "NDWI > 0.0",
+        "water_pixels": 46596.156862745134,
+        "total_pixels": 1024023.0,
+        "water_area_percentage": 4.5503037395395545
+    },
+    "indices": {
+        "NDWI": {
+            "minimum": 0.00035549234598875046,
+            "maximum": 1.0,
+            "mean": 0.4315274419587504
+        },
+        "MNDWI": {
+            "minimum": -0.30720606826801516,
+            "maximum": 0.9172202350536536,
+            "mean": 0.4833867599185045
+        }
+    },
+    "spectral_bands": {
+        "B3_green": {
+            "mean": 581.8062740173808
+        },
+        "B4_red": {
+            "mean": 507.2691360559894
+        },
+        "B8_nir": {
+            "mean": 286.10564777706117
+        },
+        "B11_swir": {
+            "mean": 261.1570415636398
+        }
+    },
+    "outputs": {
+        "folder": "outputs/locations/Poondi_Lake",
+        "rgb_tif": "outputs/locations/Poondi_Lake/rgb.tif",
+        "rgb_png": "outputs/locations/Poondi_Lake/rgb.png",
+        "water_mask_tif": "outputs/locations/Poondi_Lake/water_mask.tif",
+        "water_mask_png": "outputs/locations/Poondi_Lake/water_mask.png",
+        "water_mask_display_tif": "outputs/locations/Poondi_Lake/water_mask_display.tif",
+        "water_mask_preview_tif": "outputs/locations/Poondi_Lake/water_mask_preview.tif"
+    }
+}
