@@ -9,6 +9,7 @@ import pandas as pd
 import rasterio
 import ee
 from PIL import Image
+from google.oauth2.credentials import Credentials
 
 # Stable single-image TensorFlow inference on macOS.
 os.environ.setdefault("OMP_NUM_THREADS", "1")
@@ -125,12 +126,40 @@ def load_cnn_model():
 
 def initialize_gee():
     try:
-        ee.Initialize(
-            project=GEE_PROJECT
-        )
+        refresh_token = None
+
+        try:
+            refresh_token = st.secrets.get(
+                "EARTHENGINE_REFRESH_TOKEN"
+            )
+        except Exception:
+            refresh_token = None
+
+        if refresh_token:
+            credentials = Credentials(
+                token=None,
+                refresh_token=refresh_token,
+                token_uri="https://oauth2.googleapis.com/token",
+                client_id=ee.oauth.CLIENT_ID,
+                client_secret=ee.oauth.CLIENT_SECRET,
+                scopes=ee.oauth.SCOPES
+            )
+
+            ee.Initialize(
+                credentials=credentials,
+                project=GEE_PROJECT
+            )
+
+        else:
+            ee.Initialize(
+                project=GEE_PROJECT
+            )
+
         return True, None
+
     except Exception as e:
         return False, str(e)
+
 
 def find_best_sentinel_image(
     latitude,
