@@ -1,0 +1,54 @@
+PHASE 47.6 - TEMPORAL ANOMALY VISUALIZATION REPORT
+======================================================================
+
+Input data:
+Phase 47.5 temporal anomaly and change-score outputs.
+
+Total unusual temporal changes visualized: 41
+
+Generated visualizations:
+- Lake-wise unusual change count
+- Indicator-wise unusual change count
+- Absolute Z-score distribution
+- Moderate vs High classification distribution
+- Lake-wise severity distribution
+- Temporal anomaly timeline
+- Strongest temporal variations
+- Indicator-wise Z-score distribution
+- Lake-indicator anomaly matrix
+
+Scientific interpretation:
+The visualizations summarize unusual temporal variation in Sentinel-2 remote-sensing indicators.
+The detected variations are statistical observations and are not direct evidence of pollution.
+NDWI and MNDWI represent spectral water-related indices and should not be treated as direct laboratory water-quality measurements.
+Temporal variation can result from seasonality, water-level changes, vegetation, atmospheric conditions, acquisition conditions, sensor effects, and other environmental factors.
+Additional ground-truth or laboratory measurements are required to establish relationships with specific water-quality parameters.
+
+Lake-wise summary:
+----------------------------------------------------------------------
+
+Chembarambakkam Lake
+Unusual changes: 12
+Moderate changes: 12
+High changes: 0
+Maximum absolute Z-score: 1.7466
+
+Puzhal Lake
+Unusual changes: 9
+Moderate changes: 9
+High changes: 0
+Maximum absolute Z-score: 1.6992
+
+Poondi Lake
+Unusual changes: 11
+Moderate changes: 11
+High changes: 0
+Maximum absolute Z-score: 1.7565
+
+Sholavaram Lake
+Unusual changes: 9
+Moderate changes: 9
+High changes: 0
+Maximum absolute Z-score: 1.7313
+
+Phase 47.6 completed successfully.

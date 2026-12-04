@@ -1,0 +1,148 @@
+{
+    "phase": "Phase 40",
+    "description": "Multi-location Sentinel-2 water spectral comparison",
+    "water_threshold": "NDWI > 0",
+    "locations_analyzed": 4,
+    "results": [
+        {
+            "study_area": "Chembarambakkam Lake",
+            "latitude": 13.015,
+            "longitude": 80.06,
+            "buffer_km": 5.0,
+            "sentinel2": {
+                "image_id": "20251031T045839_20251031T050946_T44PLV",
+                "image_date": "2025-10-31",
+                "cloud_percentage": 0.042959
+            },
+            "water_detection": {
+                "threshold": "NDWI > 0",
+                "water_pixels": 218560.29411764708,
+                "total_pixels": 1022021,
+                "water_area_percentage": 21.385107949606425
+            },
+            "indices": {
+                "NDWI": {
+                    "minimum": 0.0003277614014223218,
+                    "maximum": 1,
+                    "mean": 0.43098586043806675
+                },
+                "MNDWI": {
+                    "minimum": -0.5144945802873708,
+                    "maximum": 0.7694117647058824,
+                    "mean": 0.531889377436393
+                }
+            },
+            "spectral_bands": {
+                "B3_green": 375.78592236628737,
+                "B4_red": 276.0273712597816,
+                "B8_nir": 207.18466696720725,
+                "B11_swir": 187.34204874945664
+            }
+        },
+        {
+            "study_area": "Puzhal Lake",
+            "latitude": 13.19,
+            "longitude": 80.17,
+            "buffer_km": 5.0,
+            "sentinel2": {
+                "image_id": "20250213T045829_20250213T050833_T44PMV",
+                "image_date": "2025-02-13",
+                "cloud_percentage": 0.854373
+            },
+            "water_detection": {
+                "threshold": "NDWI > 0",
+                "water_pixels": 228877.66274509815,
+                "total_pixels": 1023022,
+                "water_area_percentage": 22.37270193066211
+            },
+            "indices": {
+                "NDWI": {
+                    "minimum": 0.0004750593798235059,
+                    "maximum": 0.6629921197891235,
+                    "mean": 0.4023291922379469
+                },
+                "MNDWI": {
+                    "minimum": -0.24397413286302175,
+                    "maximum": 0.8214826021180031,
+                    "mean": 0.6620310235026023
+                }
+            },
+            "spectral_bands": {
+                "B3_green": 616.1058184795501,
+                "B4_red": 415.5539350553634,
+                "B8_nir": 274.67511593315646,
+                "B11_swir": 142.6338384472024
+            }
+        },
+        {
+            "study_area": "Poondi Lake",
+            "latitude": 13.35,
+            "longitude": 79.92,
+            "buffer_km": 5.0,
+            "sentinel2": {
+                "image_id": "20251031T045839_20251031T050946_T44PLV",
+                "image_date": "2025-10-31",
+                "cloud_percentage": 0.042959
+            },
+            "water_detection": {
+                "threshold": "NDWI > 0",
+                "water_pixels": 46596.156862745134,
+                "total_pixels": 1024023,
+                "water_area_percentage": 4.5503037395395545
+            },
+            "indices": {
+                "NDWI": {
+                    "minimum": 0.00035549234598875046,
+                    "maximum": 1,
+                    "mean": 0.4315274419587504
+                },
+                "MNDWI": {
+                    "minimum": -0.30720606826801516,
+                    "maximum": 0.9172202350536536,
+                    "mean": 0.4833867599185045
+                }
+            },
+            "spectral_bands": {
+                "B3_green": 581.8062740173808,
+                "B4_red": 507.2691360559894,
+                "B8_nir": 286.10564777706117,
+                "B11_swir": 225.1179164985558
+            }
+        },
+        {
+            "study_area": "Sholavaram Lake",
+            "latitude": 13.238,
+            "longitude": 80.163,
+            "buffer_km": 5.0,
+            "sentinel2": {
+                "image_id": "20251031T045839_20251031T050946_T44PLV",
+                "image_date": "2025-10-31",
+                "cloud_percentage": 0.042959
+            },
+            "water_detection": {
+                "threshold": "NDWI > 0",
+                "water_pixels": 80484.38039215686,
+                "total_pixels": 1024044,
+                "water_area_percentage": 7.859465061282217
+            },
+            "indices": {
+                "NDWI": {
+                    "minimum": 0.0003314550849609077,
+                    "maximum": 0.9464285969734192,
+                    "mean": 0.43407270276049725
+                },
+                "MNDWI": {
+                    "minimum": -0.2996688741721854,
+                    "maximum": 0.9107429182255479,
+                    "mean": 0.5057885497936914
+                }
+            },
+            "spectral_bands": {
+                "B3_green": 443.6910012060799,
+                "B4_red": 350.3916955363936,
+                "B8_nir": 259.37175606890384,
+                "B11_swir": 243.42069194987565
+            }
+        }
+    ]
+}

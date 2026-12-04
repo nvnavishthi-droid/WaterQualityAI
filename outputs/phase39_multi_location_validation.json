@@ -1,0 +1,103 @@
+{
+    "phase": 39,
+    "description": "Multi-location Sentinel-2 validation",
+    "sentinel2_collection": "COPERNICUS/S2_SR_HARMONIZED",
+    "search_period": {
+        "start": "2025-01-01",
+        "end": "2025-12-31"
+    },
+    "cloud_threshold": 20,
+    "required_coverage": 90.0,
+    "total_locations": 4,
+    "ready_locations": 4,
+    "results": [
+        {
+            "study_area": "Chembarambakkam Lake",
+            "latitude": 13.015,
+            "longitude": 80.06,
+            "buffer_km": 5,
+            "status": "READY",
+            "sentinel2_collection": "COPERNICUS/S2_SR_HARMONIZED",
+            "search_period": {
+                "start": "2025-01-01",
+                "end": "2025-12-31"
+            },
+            "cloud_threshold": 20,
+            "best_image": {
+                "image_id": "20251031T045839_20251031T050946_T44PLV",
+                "full_image_id": "COPERNICUS/S2_SR_HARMONIZED/20251031T045839_20251031T050946_T44PLV",
+                "image_date": "2025-10-31",
+                "cloud_percentage": 0.042959,
+                "coverage_percentage": 100.0
+            },
+            "selection_method": "Coverage >= 90%, then lowest cloud",
+            "candidate_images_checked": 10
+        },
+        {
+            "study_area": "Puzhal Lake",
+            "latitude": 13.19,
+            "longitude": 80.17,
+            "buffer_km": 5,
+            "status": "READY",
+            "sentinel2_collection": "COPERNICUS/S2_SR_HARMONIZED",
+            "search_period": {
+                "start": "2025-01-01",
+                "end": "2025-12-31"
+            },
+            "cloud_threshold": 20,
+            "best_image": {
+                "image_id": "20250213T045829_20250213T050833_T44PMV",
+                "full_image_id": "COPERNICUS/S2_SR_HARMONIZED/20250213T045829_20250213T050833_T44PMV",
+                "image_date": "2025-02-13",
+                "cloud_percentage": 0.854373,
+                "coverage_percentage": 100.0
+            },
+            "selection_method": "Coverage >= 90%, then lowest cloud",
+            "candidate_images_checked": 10
+        },
+        {
+            "study_area": "Poondi Lake",
+            "latitude": 13.35,
+            "longitude": 79.92,
+            "buffer_km": 5,
+            "status": "READY",
+            "sentinel2_collection": "COPERNICUS/S2_SR_HARMONIZED",
+            "search_period": {
+                "start": "2025-01-01",
+                "end": "2025-12-31"
+            },
+            "cloud_threshold": 20,
+            "best_image": {
+                "image_id": "20251031T045839_20251031T050946_T44PLV",
+                "full_image_id": "COPERNICUS/S2_SR_HARMONIZED/20251031T045839_20251031T050946_T44PLV",
+                "image_date": "2025-10-31",
+                "cloud_percentage": 0.042959,
+                "coverage_percentage": 100.0
+            },
+            "selection_method": "Coverage >= 90%, then lowest cloud",
+            "candidate_images_checked": 10
+        },
+        {
+            "study_area": "Sholavaram Lake",
+            "latitude": 13.238,
+            "longitude": 80.163,
+            "buffer_km": 5,
+            "status": "READY",
+            "sentinel2_collection": "COPERNICUS/S2_SR_HARMONIZED",
+            "search_period": {
+                "start": "2025-01-01",
+                "end": "2025-12-31"
+            },
+            "cloud_threshold": 20,
+            "best_image": {
+                "image_id": "20250213T045829_20250213T050833_T44PMV",
+                "full_image_id": "COPERNICUS/S2_SR_HARMONIZED/20250213T045829_20250213T050833_T44PMV",
+                "image_date": "2025-02-13",
+                "cloud_percentage": 0.854373,
+                "coverage_percentage": 100.0
+            },
+            "selection_method": "Coverage >= 90%, then lowest cloud",
+            "candidate_images_checked": 10
+        }
+    ]
+}

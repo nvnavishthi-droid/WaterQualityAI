@@ -1,0 +1,9 @@
+Readiness Area,Current Status,Evidence,Required Action
+Remote-sensing predictors,Available,7 candidate predictors identified,Can be used after ground-truth matching
+Laboratory / field target values,Not available,Phase 49.1 detected 0 ground-truth parameters,Obtain measured water-quality observations
+Sample dates,Not available for ground truth,No ground-truth samples currently available,Record measurement dates
+Sample locations,Not available for ground truth,No ground-truth samples currently available,Record lake/location and coordinates
+Sentinel-2 matching,Not performed,No ground-truth observations to match,Match samples with suitable Sentinel-2 observations
+Training dataset,Not available,No measured target variable,Create matched training observations
+Validation dataset,Not available,No ground-truth target data,Reserve independent observations
+Model evaluation,Not possible,No measured target values,"Evaluate using MAE, RMSE, R² and residual analysis"

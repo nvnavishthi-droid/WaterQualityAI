@@ -1,0 +1,18 @@
+GEE SENTINEL-2 CNN PREDICTION
+========================================
+
+Predicted Class : Residential
+Confidence      : 99.98%
+
+Class Probabilities
+----------------------------------------
+AnnualCrop                : 0.00%
+Forest                    : 0.00%
+HerbaceousVegetation      : 0.00%
+Highway                   : 0.02%
+Industrial                : 0.00%
+Pasture                   : 0.00%
+PermanentCrop             : 0.00%
+Residential               : 99.98%
+River                     : 0.00%
+SeaLake                   : 0.00%

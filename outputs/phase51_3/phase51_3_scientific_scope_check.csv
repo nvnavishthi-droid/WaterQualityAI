@@ -1,0 +1,6 @@
+Scientific Scope Statement,Status
+NDWI/MNDWI are remote-sensing spectral indices.,PASS
+"Spectral indicators do not directly measure pH, DO, BOD, COD, heavy metals or microbial contamination.",PASS
+Temporal changes are remote-sensing variations and do not by themselves establish causation.,PASS
+CNN output provides land-cover/context information.,PASS
+Laboratory or field measurements are required for validated water-quality prediction.,PASS

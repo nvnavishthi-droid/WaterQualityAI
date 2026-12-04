@@ -1,0 +1,23 @@
+{
+    "study_area": "Chembarambakkam Lake",
+    "latitude": 13.015,
+    "longitude": 80.06,
+    "buffer_km": 5,
+    "image_id": "COPERNICUS/S2_SR_HARMONIZED/20251031T045839_20251031T050946_T44PLV",
+    "image_date": "2025-10-31",
+    "cloud_percentage": 0.042959,
+    "region_coverage_percentage": 100.0,
+    "rgb_bands": [
+        "B4",
+        "B3",
+        "B2"
+    ],
+    "geotiff": "outputs/gee_dynamic_rgb.tif",
+    "rgb_png": "outputs/gee_dynamic_rgb.png",
+    "cnn_input": "outputs/gee_dynamic_cnn_input.npy",
+    "cnn_input_shape": [
+        128,
+        128,
+        3
+    ]
+}

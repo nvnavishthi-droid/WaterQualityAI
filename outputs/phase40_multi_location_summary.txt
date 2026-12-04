@@ -1,0 +1,45 @@
+WATERQUALITYAI - PHASE 40
+MULTI-LOCATION WATER ANALYSIS
+======================================================================
+
+Water Detection Threshold : NDWI > 0
+
+Study Area : Chembarambakkam Lake
+Coordinates : 13.015, 80.06
+Sentinel-2 Date : 2025-10-31
+Cloud Cover : 0.0430%
+Water Coverage : 21.3851%
+Mean NDWI : 0.430986
+Mean MNDWI : 0.531889
+
+------------------------------------------------------------
+
+Study Area : Puzhal Lake
+Coordinates : 13.19, 80.17
+Sentinel-2 Date : 2025-02-13
+Cloud Cover : 0.8544%
+Water Coverage : 22.3727%
+Mean NDWI : 0.402329
+Mean MNDWI : 0.662031
+
+------------------------------------------------------------
+
+Study Area : Poondi Lake
+Coordinates : 13.35, 79.92
+Sentinel-2 Date : 2025-10-31
+Cloud Cover : 0.0430%
+Water Coverage : 4.5503%
+Mean NDWI : 0.431527
+Mean MNDWI : 0.483387
+
+------------------------------------------------------------
+
+Study Area : Sholavaram Lake
+Coordinates : 13.238, 80.163
+Sentinel-2 Date : 2025-10-31
+Cloud Cover : 0.0430%
+Water Coverage : 7.8595%
+Mean NDWI : 0.434073
+Mean MNDWI : 0.505789
+
+------------------------------------------------------------

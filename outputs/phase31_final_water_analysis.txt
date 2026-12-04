@@ -1,0 +1,24 @@
+CHEMBARAMBAKKAM LAKE - GEE WATER ANALYSIS
+============================================================
+
+Sentinel-2 Image
+COPERNICUS/S2_SR_HARMONIZED/20251031T045839_20251031T050946_T44PLV
+
+Image Date : 2025-10-31
+
+Water Coverage
+Estimated Water Area : 21.39%
+
+Water-only Spectral Indicators
+Mean NDWI  : 0.4310
+Mean MNDWI : 0.5319
+
+Water-only Band Means
+B3 Green : 375.79
+B4 Red   : 276.03
+B8 NIR   : 207.18
+B11 SWIR : 187.34
+
+Scientific Limitation
+NDWI and MNDWI indicate water presence and spectral characteristics.
+They do not directly measure pH, dissolved oxygen, BOD, COD, or microbial contamination.

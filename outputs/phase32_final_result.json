@@ -1,0 +1,31 @@
+{
+    "project": "WaterQualityAI",
+    "study_area": "Chembarambakkam Lake",
+    "data_source": {
+        "satellite": "Sentinel-2",
+        "platform": "Google Earth Engine",
+        "image_date": "2025-10-31"
+    },
+    "cnn": {
+        "training_dataset": "EuroSAT",
+        "predicted_class": "Residential",
+        "confidence_percent": 99.98
+    },
+    "water_analysis": {
+        "estimated_water_area_percent": 21.39,
+        "mean_ndwi": 0.431,
+        "mean_mndwi": 0.5319,
+        "spectral_bands": {
+            "B3_green": 375.79,
+            "B4_red": 276.03,
+            "B8_nir": 207.18,
+            "B11_swir": 187.34
+        }
+    },
+    "interpretation": {
+        "water_detection": "Water-like pixels detected using NDWI.",
+        "spectral_confirmation": "Positive NDWI and MNDWI indicate water-like spectral response.",
+        "cnn_note": "CNN prediction represents EuroSAT land-cover similarity, not direct water quality.",
+        "scientific_limitation": "NDWI and MNDWI do not directly measure pH, dissolved oxygen, BOD, COD, or microbial contamination."
+    }
+}

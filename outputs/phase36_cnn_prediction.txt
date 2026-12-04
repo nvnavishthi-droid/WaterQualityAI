@@ -1,0 +1,26 @@
+DYNAMIC CNN PREDICTION
+==================================================
+
+Study Area : Chembarambakkam Lake
+Latitude : 13.015
+Longitude : 80.06
+
+Sentinel-2 Image : COPERNICUS/S2_SR_HARMONIZED/20251031T045839_20251031T050946_T44PLV
+Image Date : 2025-10-31
+Cloud Cover : 0.042959%
+
+Predicted Class : Residential
+Confidence : 100.00%
+
+CLASS PROBABILITIES
+------------------------------
+AnnualCrop : 0.00%
+Forest : 0.00%
+HerbaceousVegetation : 0.00%
+Highway : 0.00%
+Industrial : 0.00%
+Pasture : 0.00%
+PermanentCrop : 0.00%
+Residential : 100.00%
+River : 0.00%
+SeaLake : 0.00%

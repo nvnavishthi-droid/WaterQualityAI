@@ -1,0 +1,20 @@
+Component,Path,Exists,Readable,Rows,Columns,Status
+Phase 46.1 Validated Multi-Lake Data,outputs/phase46_1_validated_data.csv,True,True,4,14,READY
+Phase 46.4 CNN Results,outputs/phase46_4/phase46_4_cnn_results.csv,True,True,4,14,READY
+Phase 46.6 Lake Insights,outputs/phase46_6/lake_comparison_insights.csv,True,True,20,5,READY
+Phase 46.7 Multi-Lake Export,outputs/phase46_7/water_quality_ai_multi_lake_data.csv,True,True,4,16,READY
+Phase 47.2 Validated Historical Data,outputs/phase47_2/phase47_2_validated_historical_data.csv,True,True,24,19,READY
+Phase 47.4 Temporal Change Summary,outputs/phase47_4/phase47_4_temporal_change_summary.csv,True,True,4,33,READY
+Phase 47.4 Observation Changes,outputs/phase47_4/phase47_4_observation_changes.csv,True,True,20,11,READY
+Phase 47.5 Temporal Anomalies,outputs/phase47_5/phase47_5_temporal_anomalies.csv,True,True,41,11,READY
+Phase 47.5 Change Scores,outputs/phase47_5/phase47_5_change_scores.csv,True,True,140,11,READY
+Phase 47.5 Anomaly Summary,outputs/phase47_5/phase47_5_anomaly_summary.csv,True,True,4,7,READY
+Phase 48 Lake Interpretation,outputs/phase48/phase48_lake_interpretation.csv,True,True,4,20,READY
+Phase 48 Indicator Interpretation,outputs/phase48/phase48_indicator_interpretation.csv,True,True,28,9,READY
+Phase 48 Cross-Lake Comparison,outputs/phase48/phase48_cross_lake_comparison.csv,True,True,28,11,READY
+Phase 48 Anomaly Interpretation,outputs/phase48/phase48_anomaly_interpretation.csv,True,True,41,12,READY
+Phase 49 Ground-Truth Readiness,outputs/phase49/phase49_ground_truth_readiness.csv,True,True,10,3,READY
+Phase 49.2 Feature Summary,outputs/phase49_2/phase49_2_feature_summary.csv,True,True,11,9,READY
+Phase 49.2 Feature Correlation,outputs/phase49_2/phase49_2_feature_correlation.csv,True,True,11,12,READY
+Phase 49.3 Candidate Predictors,outputs/phase49_3/phase49_3_candidate_predictors.csv,True,True,11,6,READY
+Phase 49.4 Model Readiness,outputs/phase49_4/phase49_4_model_readiness.csv,True,True,8,4,READY

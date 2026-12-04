@@ -1,0 +1,55 @@
+WATERQUALITYAI - PHASE 41
+MULTI-LOCATION CNN + WATER ANALYSIS
+======================================================================
+
+Study Area : Chembarambakkam Lake
+Location : 13.015, 80.06
+Sentinel-2 Date : 2025-10-31
+Cloud Cover : 0.0430%
+Study Coverage : 100.00%
+CNN Class : Residential
+CNN Confidence : 100.00%
+Water Coverage : 21.39%
+Mean NDWI : 0.4310
+Mean MNDWI : 0.5319
+
+----------------------------------------------------------------------
+
+Study Area : Puzhal Lake
+Location : 13.19, 80.17
+Sentinel-2 Date : 2025-02-13
+Cloud Cover : 0.8544%
+Study Coverage : 100.00%
+CNN Class : Residential
+CNN Confidence : 100.00%
+Water Coverage : 22.37%
+Mean NDWI : 0.4023
+Mean MNDWI : 0.6620
+
+----------------------------------------------------------------------
+
+Study Area : Poondi Lake
+Location : 13.35, 79.92
+Sentinel-2 Date : 2025-10-31
+Cloud Cover : 0.0430%
+Study Coverage : 100.00%
+CNN Class : Residential
+CNN Confidence : 99.90%
+Water Coverage : 4.55%
+Mean NDWI : 0.4315
+Mean MNDWI : 0.4834
+
+----------------------------------------------------------------------
+
+Study Area : Sholavaram Lake
+Location : 13.238, 80.163
+Sentinel-2 Date : 2025-02-13
+Cloud Cover : 0.8544%
+Study Coverage : 100.00%
+CNN Class : Residential
+CNN Confidence : 100.00%
+Water Coverage : 8.05%
+Mean NDWI : 0.2755
+Mean MNDWI : 0.4967
+
+----------------------------------------------------------------------
