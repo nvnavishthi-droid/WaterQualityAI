@@ -881,7 +881,7 @@ def run_cnn(
 # ============================================================
 # TITLE
 # ============================================================
-st.title("💧WaterQualityAI")
+st.title("WaterQualityAI")
 st.subheader(
     "Remote-Sensing Based Water Analysis & Research Dashboard"
 )
@@ -954,7 +954,7 @@ if os.path.exists(
 # SIDEBAR MODE
 # ============================================================
 st.sidebar.header(
-    "🌍 Study Area"
+    "Study Area"
 )
 
 mode = st.sidebar.radio(
@@ -1060,7 +1060,7 @@ if mode == "Validated Lake":
 else:
 
     st.sidebar.markdown(
-        "### 🗺️ Custom Location"
+        "### Custom Location"
     )
 
     custom_name = st.sidebar.text_input(
@@ -1445,7 +1445,7 @@ b11_mean = spectral.get(
 # HEADER
 # ============================================================
 st.header(
-    f"🌊 {study_area}"
+    f"{study_area}"
 )
 
 st.caption(
@@ -1457,7 +1457,7 @@ st.caption(
 # LOCATION
 # ============================================================
 st.subheader(
-    "📍 Location Information"
+    "Location Information"
 )
 
 col1, col2, col3, col4 = st.columns(4)
@@ -1498,7 +1498,7 @@ with col4:
 # SENTINEL
 # ============================================================
 st.subheader(
-    "🛰️ Sentinel-2 Satellite Information"
+    "Sentinel-2 Satellite Information"
 )
 
 col1, col2, col3 = st.columns(3)
@@ -1541,7 +1541,7 @@ with st.expander(
 # IMAGES
 # ============================================================
 st.subheader(
-    "🛰️ Satellite Visualization"
+    "Satellite Visualization"
 )
 
 col1, col2 = st.columns(2)
@@ -1592,7 +1592,7 @@ with col2:
 # WATER DETECTION
 # ============================================================
 st.subheader(
-    "💧 Water Detection"
+    "Water Detection"
 )
 
 col1, col2, col3 = st.columns(3)
@@ -1625,7 +1625,7 @@ with col3:
 # NDWI
 # ============================================================
 st.subheader(
-    "📊 NDWI Analysis"
+    "NDWI Analysis"
 )
 
 col1, col2, col3 = st.columns(3)
@@ -1658,7 +1658,7 @@ with col3:
 # MNDWI
 # ============================================================
 st.subheader(
-    "📊 MNDWI Analysis"
+    "MNDWI Analysis"
 )
 
 col1, col2, col3 = st.columns(3)
@@ -1691,7 +1691,7 @@ with col3:
 # SPECTRAL BANDS
 # ============================================================
 st.subheader(
-    "🔬 Spectral Water Indicators"
+    "Spectral Water Indicators"
 )
 
 spectral_table = pd.DataFrame(
@@ -1721,7 +1721,7 @@ st.dataframe(
 # CNN
 # ============================================================
 st.subheader(
-    "🤖 CNN Analysis"
+    "CNN Analysis"
 )
 
 cnn_model = None
@@ -1889,7 +1889,7 @@ else:
 # REMOTE SENSING ASSESSMENT
 # ============================================================
 st.subheader(
-    "🧪 Remote-Sensing Assessment"
+    "Remote-Sensing Assessment"
 )
 
 if (
@@ -1943,7 +1943,7 @@ st.caption(
 # PIPELINE
 # ============================================================
 st.subheader(
-    "⚙️ Processing Pipeline"
+    "Processing Pipeline"
 )
 
 st.code(
@@ -1976,7 +1976,7 @@ Dashboard Result""",
 # ============================================================
 st.markdown("---")
 
-st.header("📊 Multi-Lake Analytics")
+st.header("Multi-Lake Analytics")
 
 st.caption(
     "Comparative analytics based on the validated multi-lake datasets. "
@@ -2020,7 +2020,7 @@ else:
     # --------------------------------------------------------
     # Comparison Table
     # --------------------------------------------------------
-    st.subheader("🌊 Multi-Lake Comparison")
+    st.subheader("Multi-Lake Comparison")
 
     comparison_columns = [
         "Lake",
@@ -2047,7 +2047,7 @@ else:
     # --------------------------------------------------------
     # Spectral Comparison
     # --------------------------------------------------------
-    st.subheader("🔬 Spectral-Band Comparison")
+    st.subheader("Spectral-Band Comparison")
 
     spectral_columns_46 = [
         "Lake",
@@ -2075,7 +2075,7 @@ else:
     # --------------------------------------------------------
     # Existing Phase 46 Charts
     # --------------------------------------------------------
-    st.subheader("📈 Comparison Visualizations")
+    st.subheader("Comparison Visualizations")
 
     chart_paths = [
         (
@@ -2141,7 +2141,7 @@ else:
     # --------------------------------------------------------
     # CNN Comparison
     # --------------------------------------------------------
-    st.subheader("🤖 CNN Context Comparison")
+    st.subheader("CNN Context Comparison")
 
     if cnn_comparison_df is not None:
 
@@ -2190,7 +2190,7 @@ else:
     # --------------------------------------------------------
     # Lake Insights
     # --------------------------------------------------------
-    st.subheader("💡 Lake Comparison Insights")
+    st.subheader("Lake Comparison Insights")
 
     if insights_df is not None and not insights_df.empty:
 
@@ -2214,7 +2214,7 @@ else:
     # --------------------------------------------------------
     # Export
     # --------------------------------------------------------
-    st.subheader("📥 Multi-Lake Data Export")
+    st.subheader("Multi-Lake Data Export")
 
     export_col1, export_col2 = st.columns(2)
 
@@ -2257,7 +2257,7 @@ else:
 # PHASE 50.2 - FINAL RESEARCH INTEGRATION
 # ============================================================
 st.markdown("---")
-st.header("🔬 Research Analytics")
+st.header("Research Analytics")
 st.caption(
     "The research dashboard integrates validated temporal, interpretation, and model-readiness outputs "
     "with the core dashboard. These sections read "
@@ -2352,7 +2352,7 @@ model_readiness_df = load_csv_if_exists(PHASE49_READINESS)
 # ------------------------------------------------------------
 # Historical / temporal analysis
 # ------------------------------------------------------------
-st.subheader("📅 Historical Temporal Analysis")
+st.subheader("Historical Temporal Analysis")
 
 if historical_df is None or historical_df.empty:
     st.warning("Historical data is not available.")
@@ -2469,7 +2469,7 @@ else:
 # ------------------------------------------------------------
 # Temporal variation and anomaly analysis
 # ------------------------------------------------------------
-st.subheader("⚠️ Temporal Variations & Anomalies")
+st.subheader("Temporal Variations & Anomalies")
 
 if anomaly_summary_df is not None and not anomaly_summary_df.empty:
     st.markdown("### Anomaly Summary")
@@ -2553,7 +2553,7 @@ st.caption(
 # ------------------------------------------------------------
 # Trend and anomaly interpretation
 # ------------------------------------------------------------
-st.subheader("🔎 Trend & Anomaly Interpretation")
+st.subheader("Trend & Anomaly Interpretation")
 
 if lake_interpretation_df is not None and not lake_interpretation_df.empty:
     st.markdown("### Lake-Level Interpretation")
@@ -2633,7 +2633,7 @@ st.info(
 # ------------------------------------------------------------
 # Ground-truth readiness
 # ------------------------------------------------------------
-st.subheader("🧪 Ground-Truth & Model Readiness")
+st.subheader("Ground-Truth & Model Readiness")
 
 if ground_truth_df is not None and not ground_truth_df.empty:
     st.markdown("### Ground-Truth Assessment")
@@ -2678,7 +2678,7 @@ st.warning(
 # ------------------------------------------------------------
 # Integrated research pipeline
 # ------------------------------------------------------------
-st.subheader("🧩 Final Research Pipeline")
+st.subheader("Final Research Pipeline")
 
 st.code(
     """Validated / Custom Location
