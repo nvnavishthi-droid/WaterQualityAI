@@ -6,9 +6,9 @@ import pandas as pd
 # PHASE 46.2 : MULTI-LAKE COMPARISON TABLE
 # ============================================================
 
-INPUT_CSV = "phase46_1_validated_data.csv"
-OUTPUT_CSV = "phase46_2_comparison_table.csv"
-OUTPUT_TXT = "phase46_2_comparison_table.txt"
+INPUT_CSV = "outputs/phase46_1_validated_data.csv"
+OUTPUT_CSV = "phases/phase46_2_comparison_table.csv"
+OUTPUT_TXT = "phases/phase46_2_comparison_table.txt"
 
 REQUIRED_COLUMNS = [
     "Lake",

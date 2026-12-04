@@ -854,7 +854,7 @@ def run_cnn(
 # ============================================================
 st.title("💧WaterQualityAI")
 st.subheader(
-    "Dynamic Satellite-Based Water Analysis Dashboard"
+    "Remote-Sensing Based Water Analysis & Research Dashboard"
 )
 
 st.write(
@@ -952,7 +952,7 @@ if mode == "Validated Lake":
             "No Phase 43 locations were found."
         )
         st.info(
-            "Run phase43.py first."
+            "Run phases/phase43.py first."
         )
         st.stop()
 
@@ -2028,6 +2028,823 @@ st.dataframe(
     width="stretch",
     hide_index=True
 )
+
+
+# ============================================================
+# PHASE 46.8 - MULTI-LAKE ANALYTICS
+# ============================================================
+st.markdown("---")
+
+st.header("📊 Multi-Lake Analytics")
+
+st.caption(
+    "Comparative analytics based on the validated multi-lake datasets. "
+    "This section uses existing CSV/JSON outputs and does not rerun "
+    "Google Earth Engine, Sentinel-2 processing, or CNN inference."
+)
+
+PHASE46_VALIDATED = "outputs/phase46_1_validated_data.csv"
+PHASE46_CNN = "outputs/phase46_4/phase46_4_cnn_results.csv"
+PHASE46_INSIGHTS = "outputs/phase46_6/lake_comparison_insights.csv"
+PHASE46_EXPORT = "outputs/phase46_7/water_quality_ai_multi_lake_data.csv"
+PHASE46_EXPORT_JSON = "outputs/phase46_7/water_quality_ai_multi_lake_data.json"
+
+if os.path.exists(PHASE46_EXPORT):
+    analytics_df = pd.read_csv(PHASE46_EXPORT)
+elif os.path.exists(PHASE46_VALIDATED):
+    analytics_df = pd.read_csv(PHASE46_VALIDATED)
+else:
+    analytics_df = None
+
+cnn_comparison_df = None
+if os.path.exists(PHASE46_CNN):
+    try:
+        cnn_comparison_df = pd.read_csv(PHASE46_CNN)
+    except Exception:
+        cnn_comparison_df = None
+
+insights_df = None
+if os.path.exists(PHASE46_INSIGHTS):
+    try:
+        insights_df = pd.read_csv(PHASE46_INSIGHTS)
+    except Exception:
+        insights_df = None
+
+if analytics_df is None:
+    st.warning(
+        "Validated multi-lake data is not available. "
+        "Run the required multi-lake analysis/export steps first."
+    )
+else:
+    # --------------------------------------------------------
+    # Comparison Table
+    # --------------------------------------------------------
+    st.subheader("🌊 Multi-Lake Comparison")
+
+    comparison_columns = [
+        "Lake",
+        "Water Area %",
+        "NDWI",
+        "MNDWI",
+        "Cloud %",
+        "Coverage %"
+    ]
+
+    comparison_columns = [
+        column for column in comparison_columns
+        if column in analytics_df.columns
+    ]
+
+    comparison_df = analytics_df[comparison_columns].copy()
+
+    st.dataframe(
+        comparison_df,
+        width="stretch",
+        hide_index=True
+    )
+
+    # --------------------------------------------------------
+    # Spectral Comparison
+    # --------------------------------------------------------
+    st.subheader("🔬 Spectral-Band Comparison")
+
+    spectral_columns_46 = [
+        "Lake",
+        "B3 Green",
+        "B4 Red",
+        "B8 NIR",
+        "B11 SWIR"
+    ]
+
+    spectral_columns_46 = [
+        column for column in spectral_columns_46
+        if column in analytics_df.columns
+    ]
+
+    spectral_comparison_df = analytics_df[
+        spectral_columns_46
+    ].copy()
+
+    st.dataframe(
+        spectral_comparison_df,
+        width="stretch",
+        hide_index=True
+    )
+
+    # --------------------------------------------------------
+    # Existing Phase 46 Charts
+    # --------------------------------------------------------
+    st.subheader("📈 Comparison Visualizations")
+
+    chart_paths = [
+        (
+            "Water Area Comparison",
+            "outputs/phase46_3/water_area_comparison.png"
+        ),
+        (
+            "NDWI Comparison",
+            "outputs/phase46_3/ndwi_comparison.png"
+        ),
+        (
+            "MNDWI Comparison",
+            "outputs/phase46_3/mndwi_comparison.png"
+        ),
+        (
+            "Spectral Band Comparison",
+            "outputs/phase46_5/spectral_band_comparison.png"
+        ),
+        (
+            "Green vs Red",
+            "outputs/phase46_5/green_red_comparison.png"
+        ),
+        (
+            "NIR vs SWIR",
+            "outputs/phase46_5/nir_swir_comparison.png"
+        ),
+        (
+            "Spectral Band Heatmap",
+            "outputs/phase46_5/spectral_band_heatmap.png"
+        )
+    ]
+
+    available_charts = [
+        item for item in chart_paths
+        if os.path.exists(item[1])
+    ]
+
+    if available_charts:
+        for index in range(0, len(available_charts), 2):
+            chart_col1, chart_col2 = st.columns(2)
+
+            with chart_col1:
+                title, path = available_charts[index]
+                st.markdown(f"### {title}")
+                st.image(
+                    path,
+                    width="stretch"
+                )
+
+            if index + 1 < len(available_charts):
+                with chart_col2:
+                    title, path = available_charts[index + 1]
+                    st.markdown(f"### {title}")
+                    st.image(
+                        path,
+                        width="stretch"
+                    )
+    else:
+        st.info(
+            "Phase 46 comparison charts are not available."
+        )
+
+    # --------------------------------------------------------
+    # CNN Comparison
+    # --------------------------------------------------------
+    st.subheader("🤖 CNN Context Comparison")
+
+    if cnn_comparison_df is not None:
+
+        cnn_display_columns = [
+            "Lake",
+            "Predicted Class",
+            "Confidence %"
+        ]
+
+        cnn_display_columns = [
+            column for column in cnn_display_columns
+            if column in cnn_comparison_df.columns
+        ]
+
+        if cnn_display_columns:
+            st.dataframe(
+                cnn_comparison_df[
+                    cnn_display_columns
+                ],
+                width="stretch",
+                hide_index=True
+            )
+
+        st.info(
+            "The EuroSAT CNN provides land-cover/context "
+            "classification from satellite imagery. It is not "
+            "a direct water-quality or pollution classifier."
+        )
+
+        cnn_chart = (
+            "outputs/phase46_4/cnn_confidence_comparison.png"
+        )
+
+        if os.path.exists(cnn_chart):
+            st.markdown("### CNN Confidence Comparison")
+            st.image(
+                cnn_chart,
+                width="stretch"
+            )
+
+    else:
+        st.info(
+            "Phase 46.4 CNN comparison data is not available."
+        )
+
+    # --------------------------------------------------------
+    # Lake Insights
+    # --------------------------------------------------------
+    st.subheader("💡 Lake Comparison Insights")
+
+    if insights_df is not None and not insights_df.empty:
+
+        st.dataframe(
+            insights_df,
+            width="stretch",
+            hide_index=True
+        )
+
+        st.caption(
+            "These are descriptive comparisons of the measured "
+            "remote-sensing indicators. They are not pollution "
+            "diagnoses or laboratory water-quality conclusions."
+        )
+
+    else:
+        st.info(
+            "Phase 46.6 lake comparison insights are not available."
+        )
+
+    # --------------------------------------------------------
+    # Export
+    # --------------------------------------------------------
+    st.subheader("📥 Multi-Lake Data Export")
+
+    export_col1, export_col2 = st.columns(2)
+
+    if os.path.exists(PHASE46_EXPORT):
+        with open(
+            PHASE46_EXPORT,
+            "rb"
+        ) as file:
+            csv_bytes = file.read()
+
+        with export_col1:
+            st.download_button(
+                label="⬇️ Download Multi-Lake CSV",
+                data=csv_bytes,
+                file_name="water_quality_ai_multi_lake_data.csv",
+                mime="text/csv",
+                use_container_width=True
+            )
+
+    if os.path.exists(PHASE46_EXPORT_JSON):
+        with open(
+            PHASE46_EXPORT_JSON,
+            "rb"
+        ) as file:
+            json_bytes = file.read()
+
+        with export_col2:
+            st.download_button(
+                label="⬇️ Download Multi-Lake JSON",
+                data=json_bytes,
+                file_name="water_quality_ai_multi_lake_data.json",
+                mime="application/json",
+                use_container_width=True
+            )
+
+    # --------------------------------------------------------
+    # Comparative analysis status
+    # --------------------------------------------------------
+    st.subheader("✅ Comparative Analysis Status")
+
+    comparison_status = pd.DataFrame(
+        {
+            "Capability": [
+                "Validated multi-lake dataset",
+                "Water-area comparison",
+                "NDWI / MNDWI comparison",
+                "Spectral-band comparison",
+                "CNN contextual comparison",
+                "Lake-level research insights",
+                "CSV / JSON export"
+            ],
+            "Status": [
+                "✅ Ready",
+                "✅ Ready",
+                "✅ Ready",
+                "✅ Ready",
+                "✅ Ready",
+                "✅ Ready",
+                "✅ Ready"
+            ]
+        }
+    )
+
+    st.dataframe(
+        comparison_status,
+        width="stretch",
+        hide_index=True
+    )
+
+    st.caption(
+        "Phase 46 integrates validated multi-lake remote-sensing "
+        "analytics without creating an artificial water-quality score."
+    )
+
+
+# ============================================================
+# PHASE 50.2 - FINAL RESEARCH INTEGRATION
+# ============================================================
+st.markdown("---")
+st.header("🔬 Research Analytics")
+st.caption(
+    "The research dashboard integrates validated temporal, interpretation, and model-readiness outputs "
+    "with the core dashboard. These sections read "
+    "existing files only and do not rerun Google Earth Engine, "
+    "Sentinel-2 processing, or CNN inference."
+)
+
+PHASE47_HISTORICAL = (
+    "outputs/phase47_2/"
+    "phase47_2_validated_historical_data.csv"
+)
+PHASE47_CHANGE_SUMMARY = (
+    "outputs/phase47_4/"
+    "phase47_4_temporal_change_summary.csv"
+)
+PHASE47_OBSERVATION_CHANGES = (
+    "outputs/phase47_4/"
+    "phase47_4_observation_changes.csv"
+)
+PHASE47_ANOMALIES = (
+    "outputs/phase47_5/"
+    "phase47_5_temporal_anomalies.csv"
+)
+PHASE47_CHANGE_SCORES = (
+    "outputs/phase47_5/"
+    "phase47_5_change_scores.csv"
+)
+PHASE47_ANOMALY_SUMMARY = (
+    "outputs/phase47_5/"
+    "phase47_5_anomaly_summary.csv"
+)
+
+PHASE48_LAKE = (
+    "outputs/phase48/"
+    "phase48_lake_interpretation.csv"
+)
+PHASE48_INDICATOR = (
+    "outputs/phase48/"
+    "phase48_indicator_interpretation.csv"
+)
+PHASE48_CROSS_LAKE = (
+    "outputs/phase48/"
+    "phase48_cross_lake_comparison.csv"
+)
+PHASE48_ANOMALY = (
+    "outputs/phase48/"
+    "phase48_anomaly_interpretation.csv"
+)
+
+PHASE49_GT = (
+    "outputs/phase49/"
+    "phase49_ground_truth_readiness.csv"
+)
+PHASE49_FEATURES = (
+    "outputs/phase49_2/"
+    "phase49_2_feature_summary.csv"
+)
+PHASE49_PREDICTORS = (
+    "outputs/phase49_3/"
+    "phase49_3_candidate_predictors.csv"
+)
+PHASE49_READINESS = (
+    "outputs/phase49_4/"
+    "phase49_4_model_readiness.csv"
+)
+
+def load_csv_if_exists(path):
+    if not os.path.exists(path):
+        return None
+    try:
+        return pd.read_csv(path)
+    except Exception:
+        return None
+
+historical_df = load_csv_if_exists(PHASE47_HISTORICAL)
+change_summary_df = load_csv_if_exists(PHASE47_CHANGE_SUMMARY)
+observation_changes_df = load_csv_if_exists(PHASE47_OBSERVATION_CHANGES)
+anomalies_df = load_csv_if_exists(PHASE47_ANOMALIES)
+change_scores_df = load_csv_if_exists(PHASE47_CHANGE_SCORES)
+anomaly_summary_df = load_csv_if_exists(PHASE47_ANOMALY_SUMMARY)
+
+lake_interpretation_df = load_csv_if_exists(PHASE48_LAKE)
+indicator_interpretation_df = load_csv_if_exists(PHASE48_INDICATOR)
+cross_lake_df = load_csv_if_exists(PHASE48_CROSS_LAKE)
+anomaly_interpretation_df = load_csv_if_exists(PHASE48_ANOMALY)
+
+ground_truth_df = load_csv_if_exists(PHASE49_GT)
+feature_summary_df = load_csv_if_exists(PHASE49_FEATURES)
+candidate_predictors_df = load_csv_if_exists(PHASE49_PREDICTORS)
+model_readiness_df = load_csv_if_exists(PHASE49_READINESS)
+
+# ------------------------------------------------------------
+# Historical / temporal analysis
+# ------------------------------------------------------------
+st.subheader("📅 Historical Temporal Analysis")
+
+if historical_df is None or historical_df.empty:
+    st.warning("Historical data is not available.")
+else:
+    historical_display = historical_df.copy()
+
+    if "Sentinel-2 Date" in historical_display.columns:
+        historical_display["Sentinel-2 Date"] = pd.to_datetime(
+            historical_display["Sentinel-2 Date"],
+            errors="coerce"
+        )
+
+    if "Lake" in historical_display.columns:
+        lake_options = sorted(
+            historical_display["Lake"].dropna().astype(str).unique()
+        )
+
+        if mode == "Validated Lake" and str(study_area) in lake_options:
+            default_index = lake_options.index(str(study_area))
+        else:
+            default_index = 0
+
+        research_lake = st.selectbox(
+            "Select lake for temporal research analysis",
+            lake_options,
+            index=default_index,
+            key="phase50_research_lake"
+        )
+
+        lake_history = historical_display[
+            historical_display["Lake"].astype(str) == str(research_lake)
+        ].copy()
+    else:
+        research_lake = None
+        lake_history = historical_display.copy()
+
+    if "Sentinel-2 Date" in lake_history.columns:
+        lake_history = lake_history.sort_values("Sentinel-2 Date")
+
+    st.markdown("### Observation History")
+
+    history_columns = [
+        "Lake",
+        "Sentinel-2 Date",
+        "Cloud %",
+        "Coverage %",
+        "Water Area %",
+        "NDWI",
+        "MNDWI",
+        "B3 Green",
+        "B4 Red",
+        "B8 NIR",
+        "B11 SWIR"
+    ]
+    history_columns = [
+        column for column in history_columns
+        if column in lake_history.columns
+    ]
+
+    st.dataframe(
+        lake_history[history_columns],
+        width="stretch",
+        hide_index=True
+    )
+
+    # --------------------------------------------------------
+    # Temporal trend charts
+    # --------------------------------------------------------
+    st.markdown("### Temporal Indicator Trends")
+
+    if (
+        "Sentinel-2 Date" in lake_history.columns
+        and not lake_history.empty
+    ):
+        chart_columns = [
+            ("Water Area %", "Water Area (%)"),
+            ("NDWI", "NDWI"),
+            ("MNDWI", "MNDWI")
+        ]
+
+        for column, label in chart_columns:
+            if column in lake_history.columns:
+                chart_data = lake_history[
+                    ["Sentinel-2 Date", column]
+                ].dropna().set_index("Sentinel-2 Date")
+
+                if not chart_data.empty:
+                    st.markdown(f"#### {label}")
+                    st.line_chart(chart_data)
+
+        spectral_columns = [
+            column for column in
+            ["B3 Green", "B4 Red", "B8 NIR", "B11 SWIR"]
+            if column in lake_history.columns
+        ]
+
+        if spectral_columns:
+            spectral_history = lake_history[
+                ["Sentinel-2 Date"] + spectral_columns
+            ].dropna(subset=["Sentinel-2 Date"]).set_index(
+                "Sentinel-2 Date"
+            )
+
+            if not spectral_history.empty:
+                st.markdown("#### Spectral Band Variation")
+                st.line_chart(spectral_history)
+
+    st.info(
+        "Temporal plots show changes in Sentinel-2-derived indicators "
+        "during 2025. These changes are remote-sensing variations and "
+        "do not by themselves establish pollution or causation."
+    )
+
+# ------------------------------------------------------------
+# Temporal variation and anomaly analysis
+# ------------------------------------------------------------
+st.subheader("⚠️ Temporal Variations & Anomalies")
+
+if anomaly_summary_df is not None and not anomaly_summary_df.empty:
+    st.markdown("### Anomaly Summary")
+
+    anomaly_summary_display = anomaly_summary_df.copy()
+
+    if "Lake" in anomaly_summary_display.columns:
+        if research_lake is not None:
+            selected_summary = anomaly_summary_display[
+                anomaly_summary_display["Lake"].astype(str)
+                == str(research_lake)
+            ]
+
+            if not selected_summary.empty:
+                st.dataframe(
+                    selected_summary,
+                    width="stretch",
+                    hide_index=True
+                )
+            else:
+                st.dataframe(
+                    anomaly_summary_display,
+                    width="stretch",
+                    hide_index=True
+                )
+        else:
+            st.dataframe(
+                anomaly_summary_display,
+                width="stretch",
+                hide_index=True
+            )
+    else:
+        st.dataframe(
+            anomaly_summary_display,
+            width="stretch",
+            hide_index=True
+        )
+else:
+    st.warning("Temporal anomaly data is not available.")
+
+if observation_changes_df is not None and not observation_changes_df.empty:
+    st.markdown("### Observation-to-Observation Changes")
+
+    changes_display = observation_changes_df.copy()
+
+    if "Lake" in changes_display.columns and research_lake is not None:
+        changes_display = changes_display[
+            changes_display["Lake"].astype(str)
+            == str(research_lake)
+        ]
+
+    st.dataframe(
+        changes_display,
+        width="stretch",
+        hide_index=True
+    )
+
+if anomalies_df is not None and not anomalies_df.empty:
+    st.markdown("### Detected Unusual Temporal Variations")
+
+    anomalies_display = anomalies_df.copy()
+
+    if "Lake" in anomalies_display.columns and research_lake is not None:
+        anomalies_display = anomalies_display[
+            anomalies_display["Lake"].astype(str)
+            == str(research_lake)
+        ]
+
+    st.dataframe(
+        anomalies_display,
+        width="stretch",
+        hide_index=True
+    )
+
+st.caption(
+    "Anomaly detection identifies unusual changes in the remote-sensing "
+    "time series. An anomaly is not equivalent to a confirmed pollution "
+    "event."
+)
+
+# ------------------------------------------------------------
+# Trend and anomaly interpretation
+# ------------------------------------------------------------
+st.subheader("🔎 Trend & Anomaly Interpretation")
+
+if lake_interpretation_df is not None and not lake_interpretation_df.empty:
+    st.markdown("### Lake-Level Interpretation")
+
+    lake_view = lake_interpretation_df.copy()
+
+    if "Lake" in lake_view.columns and research_lake is not None:
+        selected_lake_view = lake_view[
+            lake_view["Lake"].astype(str) == str(research_lake)
+        ]
+
+        if not selected_lake_view.empty:
+            lake_view = selected_lake_view
+
+    st.dataframe(
+        lake_view,
+        width="stretch",
+        hide_index=True
+    )
+else:
+    st.info("Lake interpretation data is not available.")
+
+if indicator_interpretation_df is not None and not indicator_interpretation_df.empty:
+    with st.expander("Indicator-Level Interpretation"):
+        indicator_view = indicator_interpretation_df.copy()
+
+        if (
+            "Lake" in indicator_view.columns
+            and research_lake is not None
+        ):
+            indicator_view = indicator_view[
+                indicator_view["Lake"].astype(str)
+                == str(research_lake)
+            ]
+
+        st.dataframe(
+            indicator_view,
+            width="stretch",
+            hide_index=True
+        )
+
+if cross_lake_df is not None and not cross_lake_df.empty:
+    with st.expander("Cross-Lake Interpretation"):
+        st.dataframe(
+            cross_lake_df,
+            width="stretch",
+            hide_index=True
+        )
+
+if anomaly_interpretation_df is not None and not anomaly_interpretation_df.empty:
+    with st.expander("Anomaly Interpretation"):
+        anomaly_interpretation_view = anomaly_interpretation_df.copy()
+
+        if (
+            "Lake" in anomaly_interpretation_view.columns
+            and research_lake is not None
+        ):
+            anomaly_interpretation_view = (
+                anomaly_interpretation_view[
+                    anomaly_interpretation_view["Lake"].astype(str)
+                    == str(research_lake)
+                ]
+            )
+
+        st.dataframe(
+            anomaly_interpretation_view,
+            width="stretch",
+            hide_index=True
+        )
+
+st.info(
+    "This section provides descriptive interpretation of observed "
+    "remote-sensing trends and unusual variations. It does not "
+    "establish pollution causation."
+)
+
+# ------------------------------------------------------------
+# Ground-truth readiness
+# ------------------------------------------------------------
+st.subheader("🧪 Ground-Truth & Model Readiness")
+
+if ground_truth_df is not None and not ground_truth_df.empty:
+    st.markdown("### Ground-Truth Assessment")
+    st.dataframe(
+        ground_truth_df,
+        width="stretch",
+        hide_index=True
+    )
+
+if candidate_predictors_df is not None and not candidate_predictors_df.empty:
+    st.markdown("### Candidate Remote-Sensing Predictors")
+    st.dataframe(
+        candidate_predictors_df,
+        width="stretch",
+        hide_index=True
+    )
+
+if feature_summary_df is not None and not feature_summary_df.empty:
+    with st.expander("Feature Assessment"):
+        st.dataframe(
+            feature_summary_df,
+            width="stretch",
+            hide_index=True
+        )
+
+if model_readiness_df is not None and not model_readiness_df.empty:
+    st.markdown("### Supervised Model Readiness")
+    st.dataframe(
+        model_readiness_df,
+        width="stretch",
+        hide_index=True
+    )
+
+st.warning(
+    "Current dataset contains no laboratory or field water-quality "
+    "target measurements. Therefore, WaterQualityAI does not train "
+    "or report a validated supervised water-quality prediction model. "
+    "The listed predictors are candidates for future validation after "
+    "ground-truth measurements are collected."
+)
+
+# ------------------------------------------------------------
+# Integrated research pipeline
+# ------------------------------------------------------------
+st.subheader("🧩 Final Research Pipeline")
+
+st.code(
+    """Validated / Custom Location
+        ↓
+Google Earth Engine + Sentinel-2
+        ↓
+B3 / B4 / B8 / B11
+        ↓
+NDWI + MNDWI
+        ↓
+Water Detection + Spectral Indicators
+        ↓
+EuroSAT CNN Context
+        ↓
+Comparative Multi-Lake Analysis
+        ↓
+Historical Temporal Analysis
+        ↓
+Temporal Variation & Anomaly Detection
+        ↓
+Trend & Anomaly Interpretation
+        ↓
+Ground-Truth & Model Readiness
+        ↓
+Final Research Dashboard""",
+    language="text"
+)
+
+# ------------------------------------------------------------
+# Final research capability status
+# ------------------------------------------------------------
+st.subheader("📋 Research Capability Status")
+
+research_status = pd.DataFrame(
+    {
+        "Capability": [
+            "Core satellite water analysis",
+            "Multi-lake comparative analysis",
+            "Historical temporal analysis",
+            "Temporal variation & anomaly analysis",
+            "Trend & cross-lake interpretation",
+            "Ground-truth readiness assessment",
+            "Validated supervised water-quality prediction"
+        ],
+        "Status": [
+            "✅ Available",
+            "✅ Available",
+            "✅ Available for validated lakes",
+            "✅ Available",
+            "✅ Available",
+            "✅ Assessed",
+            "⚠️ Not available without laboratory / field ground truth"
+        ]
+    }
+)
+
+st.dataframe(
+    research_status,
+    width="stretch",
+    hide_index=True
+)
+
+st.caption(
+    "Scientific scope: NDWI/MNDWI and Sentinel-2 spectral measurements "
+    "are remote-sensing indicators; EuroSAT CNN output is land-cover "
+    "context; temporal anomalies are unusual remote-sensing variations; "
+    "laboratory water-quality prediction requires validated ground-truth "
+    "measurements."
+)
+
 
 # ============================================================
 # FOOTER

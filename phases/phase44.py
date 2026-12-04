@@ -102,7 +102,7 @@ st.warning(
 # ============================================================
 if not os.path.exists(OUTPUT_ROOT):
     st.error("Phase 43 output folder was not found.")
-    st.info("Please run phase43.py first.")
+    st.info("Please run phases/phase43.py first.")
     st.stop()
 
 # ============================================================
@@ -129,7 +129,7 @@ for item in sorted(os.listdir(OUTPUT_ROOT)):
 
 if not location_folders:
     st.error("No persistent lake data was found.")
-    st.info("Please run phase43.py first.")
+    st.info("Please run phases/phase43.py first.")
     st.stop()
 
 # ============================================================

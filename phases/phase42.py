@@ -317,7 +317,7 @@ if not os.path.exists(
     )
 
     st.info(
-        "Please run phase41.py before starting phase42.py."
+        "Please run phases/phase41.py before starting phases/phase42.py."
     )
 
     st.stop()

@@ -339,7 +339,7 @@ with image_col1:
         )
 
         st.info(
-            "Run phase35.py first."
+            "Run phases/phase35.py first."
         )
 
 
@@ -363,7 +363,7 @@ with image_col2:
         )
 
         st.info(
-            "Run phase37.py first."
+            "Run phases/phase37.py first."
         )
 
 

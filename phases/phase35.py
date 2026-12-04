@@ -53,7 +53,7 @@ if not os.path.exists(location_file):
     )
 
     print(
-        "Please run phase33.py first."
+        "Please run phases/phase33.py first."
     )
 
     exit()
@@ -125,7 +125,7 @@ if not os.path.exists(sentinel_file):
     )
 
     print(
-        "Please run phase34.py first."
+        "Please run phases/phase34.py first."
     )
 
     exit()

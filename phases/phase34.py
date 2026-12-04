@@ -33,7 +33,7 @@ location_file = "outputs/phase33_selected_area.json"
 if not os.path.exists(location_file):
 
     print("\nERROR : Phase 33 location file not found!")
-    print("Please run phase33.py first.")
+    print("Please run phases/phase33.py first.")
     exit()
 
 

@@ -197,7 +197,7 @@ WaterQualityAI/
 │   ├── cnn_model.py                  # CNN training script
 │   ├── evaluate_model.py             # Classification evaluation
 │   └── water_quality_cnn.keras        # Saved land-cover model
-├── phase*.py                         # Research and development stages
+├── phases/                           # Phase scripts and standalone phase reports
 └── outputs/                          # Generated data, imagery, charts, reports
     ├── locations/                    # Saved per-lake analysis and images
     ├── phase46_7/                    # Multi-lake CSV/JSON exports
@@ -212,7 +212,7 @@ Use `waterqualityai_final.py` for the integrated application. `app.py` and the n
 
 ## Research workflow
 
-The numbered scripts are research stages with file dependencies, rather than a single orchestrated pipeline. Run the following commands from the repository root.
+The numbered scripts are collected in `phases/` and retain their file dependencies. Run the following commands from the repository root, using the `phases/` prefix; their dataset, model, and output paths remain relative to the repository root. See the [phase guide](phases/README.md) for archived dashboards and the dynamic pipeline runner.
 
 Install the additional training and plotting dependencies:
 
@@ -222,30 +222,30 @@ python -m pip install -r requirements-research.txt
 
 | Stage | Scripts | Purpose |
 | --- | --- | --- |
-| Multi-location preparation | `phase39.py`, `phase43.py` | Check candidate scenes and save per-lake analyses and imagery |
-| Multi-lake analytics | `phase46_2.py` through `phase46_7_export.py` | Compare indicators, summarize CNN context, create charts, and export datasets |
-| Historical collection | `phase47_1_historical_collection.py` | Retrieve six qualifying observations per study lake |
-| Historical validation and analysis | `phase47_2_validate_historical_data.py` through `phase47_6_temporal_anomaly_visualization.py` | Validate records, summarize trends, and flag unusual changes |
-| Interpretation | `phase48_trend_anomaly_interpretation.py` | Summarize lake and indicator variations |
-| Ground-truth readiness | `phase49_ground_truth_assessment.py` through `phase49_4_model_readiness.py` | Assess features and requirements for measured target data |
-| Integration and reporting | `phase50_1_integration_audit.py`, `phase51_2_final_results_extraction.py`, `phase51_3_scientific_validation.py` | Audit required outputs and consolidate the research package |
+| Multi-location preparation | `phases/phase39.py`, `phases/phase43.py` | Check candidate scenes and save per-lake analyses and imagery |
+| Multi-lake analytics | `phases/phase46_2.py` through `phases/phase46_7_export.py` | Compare indicators, summarize CNN context, create charts, and export datasets |
+| Historical collection | `phases/phase47_1_historical_collection.py` | Retrieve six qualifying observations per study lake |
+| Historical validation and analysis | `phases/phase47_2_validate_historical_data.py` through `phases/phase47_6_temporal_anomaly_visualization.py` | Validate records, summarize trends, and flag unusual changes |
+| Interpretation | `phases/phase48_trend_anomaly_interpretation.py` | Summarize lake and indicator variations |
+| Ground-truth readiness | `phases/phase49_ground_truth_assessment.py` through `phases/phase49_4_model_readiness.py` | Assess features and requirements for measured target data |
+| Integration and reporting | `phases/phase50_1_integration_audit.py`, `phases/phase51_2_final_results_extraction.py`, `phases/phase51_3_scientific_validation.py` | Audit required outputs and consolidate the research package |
 
 ### Refresh historical analysis
 
-After configuring Earth Engine credentials and the project ID in `phase47_1_historical_collection.py`:
+After configuring Earth Engine credentials and the project ID in `phases/phase47_1_historical_collection.py`:
 
 ```bash
-python phase47_1_historical_collection.py
-python phase47_2_validate_historical_data.py
-python phase47_3_temporal_trends.py
-python phase47_4_temporal_analysis.py
-python phase47_5_temporal_anomaly_detection.py
-python phase47_6_temporal_anomaly_visualization.py
-python phase48_trend_anomaly_interpretation.py
-python phase49_ground_truth_assessment.py
-python phase49_2_feature_assessment.py
-python phase49_3_predictor_selection.py
-python phase49_4_model_readiness.py
+python phases/phase47_1_historical_collection.py
+python phases/phase47_2_validate_historical_data.py
+python phases/phase47_3_temporal_trends.py
+python phases/phase47_4_temporal_analysis.py
+python phases/phase47_5_temporal_anomaly_detection.py
+python phases/phase47_6_temporal_anomaly_visualization.py
+python phases/phase48_trend_anomaly_interpretation.py
+python phases/phase49_ground_truth_assessment.py
+python phases/phase49_2_feature_assessment.py
+python phases/phase49_3_predictor_selection.py
+python phases/phase49_4_model_readiness.py
 ```
 
 These commands regenerate their output files. Some historical checks and final validation expectations are specific to the bundled 2025, four-lake study; review them when changing the study design.
@@ -255,14 +255,14 @@ These commands regenerate their output files. Some historical checks and final v
 With the required Phase 46–49 outputs present:
 
 ```bash
-python phase50_1_integration_audit.py
-python phase51_2_final_results_extraction.py
-python phase51_3_scientific_validation.py
+python phases/phase50_1_integration_audit.py
+python phases/phase51_2_final_results_extraction.py
+python phases/phase51_3_scientific_validation.py
 ```
 
 Read the resulting reports under `outputs/phase50_1/`, `outputs/phase51_2/`, and `outputs/phase51_3/`. The scientific-validation script combines file/data checks with declared scope statements. Its PASS results are not independent validation of water detection, CNN accuracy, or water-quality prediction.
 
-Some early Phase 46 scripts expect `phase46_1_validated_data.csv` in the working directory. A compatibility copy is included there alongside the canonical file under `outputs/`. If regenerating the multi-lake dataset, refresh both copies before running those scripts. Other historical stages retain their original file dependencies; do not assume every numbered script can run unchanged in sequence.
+Phase 46 comparison scripts read the canonical `outputs/phase46_1_validated_data.csv`. The standalone comparison-table CSV/text outputs and older phase snapshots are grouped in `phases/`. Other generated datasets and reports remain under `outputs/`. Historical stages retain their original file dependencies; do not assume every numbered script can run unchanged in sequence.
 
 ## CNN training and evaluation
 

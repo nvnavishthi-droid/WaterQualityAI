@@ -163,35 +163,35 @@ pipeline = [
 
     {
         "phase": "PHASE 34",
-        "file": "phase34.py",
+        "file": "phases/phase34.py",
         "description":
             "Dynamic Sentinel-2 Image Retrieval"
     },
 
     {
         "phase": "PHASE 35",
-        "file": "phase35.py",
+        "file": "phases/phase35.py",
         "description":
             "Dynamic Sentinel-2 RGB Preparation"
     },
 
     {
         "phase": "PHASE 36",
-        "file": "phase36.py",
+        "file": "phases/phase36.py",
         "description":
             "Dynamic CNN Prediction"
     },
 
     {
         "phase": "PHASE 37",
-        "file": "phase37.py",
+        "file": "phases/phase37.py",
         "description":
             "Dynamic Water Spectral Analysis"
     },
 
     {
         "phase": "PHASE 38",
-        "file": "phase38.py",
+        "file": "phases/phase38.py",
         "description":
             "Dynamic Final Result Generation"
     }

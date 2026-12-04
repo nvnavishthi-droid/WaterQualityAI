@@ -3,7 +3,7 @@ import sys
 import pandas as pd
 import matplotlib.pyplot as plt
 
-INPUT_CSV = "phase46_1_validated_data.csv"
+INPUT_CSV = "outputs/phase46_1_validated_data.csv"
 OUTPUT_DIR = os.path.join("outputs", "phase46_3")
 
 REQUIRED_COLUMNS = [

@@ -854,7 +854,7 @@ def run_cnn(
 # ============================================================
 st.title("💧WaterQualityAI")
 st.subheader(
-    "Remote-Sensing Based Water Analysis & Research Dashboard"
+    "Dynamic Satellite-Based Water Analysis Dashboard"
 )
 
 st.write(
@@ -952,7 +952,7 @@ if mode == "Validated Lake":
             "No Phase 43 locations were found."
         )
         st.info(
-            "Run phase43.py first."
+            "Run phases/phase43.py first."
         )
         st.stop()
 
@@ -2038,7 +2038,7 @@ st.markdown("---")
 st.header("📊 Multi-Lake Analytics")
 
 st.caption(
-    "Comparative analytics based on the validated multi-lake datasets. "
+    "Phase 46 analytics based on the validated multi-lake datasets. "
     "This section uses existing CSV/JSON outputs and does not rerun "
     "Google Earth Engine, Sentinel-2 processing, or CNN inference."
 )
@@ -2072,8 +2072,8 @@ if os.path.exists(PHASE46_INSIGHTS):
 
 if analytics_df is None:
     st.warning(
-        "Validated multi-lake data is not available. "
-        "Run the required multi-lake analysis/export steps first."
+        "Phase 46 multi-lake data is not available. "
+        "Run the Phase 46 analysis/export scripts first."
     )
 else:
     # --------------------------------------------------------
@@ -2310,35 +2310,37 @@ else:
             )
 
     # --------------------------------------------------------
-    # Comparative analysis status
+    # Phase 46 Status
     # --------------------------------------------------------
-    st.subheader("✅ Comparative Analysis Status")
+    st.subheader("✅ Phase 46 Analytics Status")
 
-    comparison_status = pd.DataFrame(
+    phase46_status = pd.DataFrame(
         {
-            "Capability": [
-                "Validated multi-lake dataset",
-                "Water-area comparison",
-                "NDWI / MNDWI comparison",
-                "Spectral-band comparison",
-                "CNN contextual comparison",
-                "Lake-level research insights",
-                "CSV / JSON export"
+            "Phase": [
+                "46.1 - Data Validation",
+                "46.2 - Comparison Table",
+                "46.3 - Charts",
+                "46.4 - CNN Comparison",
+                "46.5 - Spectral Comparison",
+                "46.6 - Lake Insights",
+                "46.7 - CSV / JSON Export",
+                "46.8 - Streamlit Integration"
             ],
             "Status": [
-                "✅ Ready",
-                "✅ Ready",
-                "✅ Ready",
-                "✅ Ready",
-                "✅ Ready",
-                "✅ Ready",
-                "✅ Ready"
+                "✅ Complete",
+                "✅ Complete",
+                "✅ Complete",
+                "✅ Complete",
+                "✅ Complete",
+                "✅ Complete",
+                "✅ Complete",
+                "✅ Integrated"
             ]
         }
     )
 
     st.dataframe(
-        comparison_status,
+        phase46_status,
         width="stretch",
         hide_index=True
     )
@@ -2355,8 +2357,8 @@ else:
 st.markdown("---")
 st.header("🔬 Research Analytics")
 st.caption(
-    "The research dashboard integrates validated temporal, interpretation, and model-readiness outputs "
-    "with the core dashboard. These sections read "
+    "Phase 50 integrates the validated Phase 47–49 research outputs "
+    "with the existing Phase 45/46 dashboard. These sections read "
     "existing files only and do not rerun Google Earth Engine, "
     "Sentinel-2 processing, or CNN inference."
 )
@@ -2451,7 +2453,7 @@ model_readiness_df = load_csv_if_exists(PHASE49_READINESS)
 st.subheader("📅 Historical Temporal Analysis")
 
 if historical_df is None or historical_df.empty:
-    st.warning("Historical data is not available.")
+    st.warning("Phase 47 historical data is not available.")
 else:
     historical_display = historical_df.copy()
 
@@ -2604,7 +2606,7 @@ if anomaly_summary_df is not None and not anomaly_summary_df.empty:
             hide_index=True
         )
 else:
-    st.warning("Temporal anomaly data is not available.")
+    st.warning("Phase 47.5 anomaly summary is not available.")
 
 if observation_changes_df is not None and not observation_changes_df.empty:
     st.markdown("### Observation-to-Observation Changes")
@@ -2670,7 +2672,7 @@ if lake_interpretation_df is not None and not lake_interpretation_df.empty:
         hide_index=True
     )
 else:
-    st.info("Lake interpretation data is not available.")
+    st.info("Phase 48 lake interpretation is not available.")
 
 if indicator_interpretation_df is not None and not indicator_interpretation_df.empty:
     with st.expander("Indicator-Level Interpretation"):
@@ -2721,7 +2723,7 @@ if anomaly_interpretation_df is not None and not anomaly_interpretation_df.empty
         )
 
 st.info(
-    "This section provides descriptive interpretation of observed "
+    "Phase 48 provides descriptive interpretation of observed "
     "remote-sensing trends and unusual variations. It does not "
     "establish pollution causation."
 )
@@ -2789,50 +2791,50 @@ Water Detection + Spectral Indicators
         ↓
 EuroSAT CNN Context
         ↓
-Comparative Multi-Lake Analysis
+Phase 46 Multi-Lake Comparison
         ↓
-Historical Temporal Analysis
+Phase 47 Historical Temporal Analysis
         ↓
-Temporal Variation & Anomaly Detection
+Phase 47 Temporal Variation / Anomaly Detection
         ↓
-Trend & Anomaly Interpretation
+Phase 48 Trend & Anomaly Interpretation
         ↓
-Ground-Truth & Model Readiness
+Phase 49 Ground-Truth Readiness
         ↓
 Final Research Dashboard""",
     language="text"
 )
 
 # ------------------------------------------------------------
-# Final research capability status
+# Research phase status
 # ------------------------------------------------------------
-st.subheader("📋 Research Capability Status")
+st.subheader("📋 Final Research Phase Status")
 
-research_status = pd.DataFrame(
+phase50_status = pd.DataFrame(
     {
-        "Capability": [
-            "Core satellite water analysis",
-            "Multi-lake comparative analysis",
-            "Historical temporal analysis",
-            "Temporal variation & anomaly analysis",
-            "Trend & cross-lake interpretation",
-            "Ground-truth readiness assessment",
-            "Validated supervised water-quality prediction"
+        "Phase": [
+            "45 - Stable Integrated Dashboard",
+            "46 - Multi-Lake Analytics",
+            "47 - Historical & Temporal Analysis",
+            "48 - Trend & Anomaly Interpretation",
+            "49 - Ground-Truth Readiness",
+            "50.1 - Integration Audit",
+            "50.2 - Research Dashboard Integration"
         ],
         "Status": [
-            "✅ Available",
-            "✅ Available",
-            "✅ Available for validated lakes",
-            "✅ Available",
-            "✅ Available",
-            "✅ Assessed",
-            "⚠️ Not available without laboratory / field ground truth"
+            "✅ Complete",
+            "✅ Complete",
+            "✅ Complete",
+            "✅ Complete",
+            "✅ Complete",
+            "✅ Complete",
+            "✅ Integrated"
         ]
     }
 )
 
 st.dataframe(
-    research_status,
+    phase50_status,
     width="stretch",
     hide_index=True
 )

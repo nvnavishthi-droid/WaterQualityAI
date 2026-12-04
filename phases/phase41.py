@@ -46,7 +46,7 @@ model_file = (
 if not os.path.exists(validation_file):
 
     print("\nERROR : Phase 39 validation file not found!")
-    print("Please run phase39.py first.")
+    print("Please run phases/phase39.py first.")
     exit()
 
 

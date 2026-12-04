@@ -37,7 +37,7 @@ location_file = "outputs/phase33_selected_area.json"
 if not os.path.exists(location_file):
 
     print("\nERROR : Phase 33 output not found!")
-    print("Please run phase33.py first.")
+    print("Please run phases/phase33.py first.")
     exit()
 
 
@@ -70,7 +70,7 @@ sentinel_file = "outputs/phase34_sentinel2_info.json"
 if not os.path.exists(sentinel_file):
 
     print("\nERROR : Phase 34 Sentinel-2 information not found!")
-    print("Please run phase34.py first.")
+    print("Please run phases/phase34.py first.")
     exit()
 
 

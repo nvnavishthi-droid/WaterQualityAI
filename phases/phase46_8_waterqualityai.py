@@ -952,7 +952,7 @@ if mode == "Validated Lake":
             "No Phase 43 locations were found."
         )
         st.info(
-            "Run phase43.py first."
+            "Run phases/phase43.py first."
         )
         st.stop()
 
