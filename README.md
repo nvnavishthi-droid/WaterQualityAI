@@ -10,8 +10,6 @@ WaterQualityAI helps users inspect water regions, compare satellite indicators a
 
 The current study covers **Chembarambakkam, Puzhal, Poondi, and Sholavaram lakes** in Tamil Nadu, India. Saved research outputs contain **24 historical observations**, with six observations per lake during 2025.
 
-The interface is organized into five tabs: **Overview**, **Satellite view**, **Compare lakes**, **Trends**, and **Research**. The overview puts imagery beside the selected lake's water indicators; technical details and scientific explanations are expandable.
-
 > **Scientific scope:** WaterQualityAI provides remote-sensing indicators and contextual land-cover classification. It does not directly measure pH, dissolved oxygen, BOD, COD, heavy metals, or microbial contamination. Laboratory or field measurements are required to develop and evaluate a water-quality prediction model.
 
 ## Features
@@ -19,7 +17,6 @@ The interface is organized into five tabs: **Overview**, **Satellite view**, **C
 | Capability | What it provides |
 | --- | --- |
 | Saved lake analysis | Location details, acquisition metadata, satellite images, and water masks for four study lakes |
-| Interactive satellite comparison | Original imagery, a water-mask view, and a geographically aligned overlay with adjustable opacity |
 | Custom-location analysis | Sentinel-2 image selection and satellite processing from a lake name, coordinates, and study buffer |
 | Water detection | A water mask based on `NDWI > 0`, plus the percentage of analyzed pixels classified as water |
 | Spectral analysis | NDWI, MNDWI, and mean green, red, near-infrared, and shortwave-infrared band values over detected water |
@@ -27,7 +24,6 @@ The interface is organized into five tabs: **Overview**, **Satellite view**, **C
 | Multi-lake comparison | Saved indicator tables, charts, comparison insights, and CSV/JSON downloads |
 | Historical research | Observation histories, indicator trends, descriptive changes, and unusual temporal variations |
 | Model readiness | Assessment of available satellite predictors and the ground-truth data needed for future modeling |
-| Selected-lake export | A JSON summary of the selected lake's indicators, acquisition metadata, land-cover context, and scientific scope |
 
 Custom-location results are held in the current Streamlit session. Multi-lake comparisons and research panels read previously generated files; analyzing a custom location does not automatically add it to those datasets.
 
@@ -112,7 +108,7 @@ Run this command from the directory containing `waterqualityai_final.py`, `model
 python -m streamlit run waterqualityai_final.py
 ```
 
-Open the local address printed by Streamlit. Select **Saved lakes** in the sidebar to inspect the saved study data. This mode does not require a live Earth Engine connection, although the application dependencies must be installed. Matching saved land-cover results are reused, so TensorFlow loads only when new inference is needed.
+Open the local address printed by Streamlit. Select **Validated Lake** in the sidebar to inspect the saved study data. This mode does not require a live Earth Engine connection, although the application dependencies must be installed.
 
 The dashboard expects these assets to be present:
 
@@ -124,8 +120,6 @@ outputs/locations/<lake_folder>/water_mask.png
 ```
 
 Additional files under `outputs/` populate the multi-lake and research panels. Missing research files can leave individual sections unavailable.
-
-In **Satellite view**, select **Overlay** and adjust **Water-mask opacity** to compare detected water with the original imagery. The overlay uses the RGB and binary-mask GeoTIFF coordinates, rather than resizing the plotted PNG previews. If matching georeferenced files are unavailable, the original and saved mask views remain available without an overlay.
 
 ### 3. Enable custom-location analysis
 
@@ -147,7 +141,7 @@ cp .streamlit/secrets.toml.example .streamlit/secrets.toml
 
 Leave its refresh-token setting commented out when using locally authenticated Earth Engine credentials. For token-based authentication, uncomment the setting and supply your valid refresh token. The GitHub application also handles a missing secrets file and can fall back to local credentials.
 
-Restart Streamlit, choose **Custom location**, enter a name, latitude, longitude, and buffer, then select **Analyze custom location**. The interface reports progress through connection, image search, indicator calculation, and visualization. The request processes imagery from the configured date range; it does not necessarily retrieve the latest acquisition.
+Restart Streamlit, choose **Custom Lake**, enter a name, latitude, longitude, and buffer, then select **Analyze Custom Lake**. The request processes imagery from the configured date range; it does not necessarily retrieve the latest acquisition.
 
 ## Configuration
 
@@ -193,15 +187,12 @@ The repository contains:
 ```text
 WaterQualityAI/
 ├── waterqualityai_final.py            # Current integrated dashboard
-├── dashboard_ui.py                    # Tabbed interface and aligned satellite overlays
 ├── app.py                            # Earlier dashboard using Phase 38 outputs
 ├── requirements.txt                  # Dashboard dependencies
 ├── requirements-research.txt         # Training, plotting, and dashboard dependencies
 ├── .streamlit/secrets.toml.example   # Credential configuration template
-├── .streamlit/config.toml            # Dashboard theme
 ├── dataset/EuroSAT_RGB/              # 27,000 land-cover images across 10 classes
 ├── preprocessing/                    # Image preparation and label handling
-├── tests/test_dashboard.py           # Offline dashboard and overlay checks
 ├── models/
 │   ├── cnn_model.py                  # CNN training script
 │   ├── evaluate_model.py             # Classification evaluation
@@ -310,16 +301,6 @@ EARTHENGINE_REFRESH_TOKEN = "YOUR_EARTH_ENGINE_REFRESH_TOKEN"
 The app reads this value from `st.secrets`; a plain environment variable with that name is not read directly. Follow [Streamlit's secrets-management documentation](https://docs.streamlit.io/develop/concepts/connections/secrets-management). The repository includes a [secrets template](.streamlit/secrets.toml.example) and ignores local `.streamlit/secrets.toml` and `.env` files. Keep tokens out of version control.
 
 Saved research panels read the bundled result files. Deploying code or analyzing a custom location does not regenerate those results.
-
-## Frontend checks
-
-Run the offline checks from the repository root:
-
-```bash
-python -m unittest discover -s tests -v
-```
-
-The checks cover all four saved lake selections, metric values, georeferenced overlay pixels, selected-lake summary exports, missing historical data, and custom-analysis session persistence. Custom satellite success and connection-failure tests use offline service stubs; they do not validate live Earth Engine access.
 
 ## Troubleshooting
 
