@@ -4,7 +4,6 @@ import json
 import re
 import time
 from datetime import datetime, timezone
-from pathlib import Path
 import numpy as np
 import pandas as pd
 import ee
@@ -33,11 +32,9 @@ except Exception:
 # ============================================================
 st.set_page_config(
     page_title="WaterQualityAI",
-    page_icon=":material/water_drop:",
+    page_icon="💧",
     layout="wide"
 )
-
-st.html(f"<style>{(Path(__file__).parent / 'assets/dashboard.css').read_text()}</style>")
 
 # ============================================================
 # CONFIGURATION
@@ -322,13 +319,12 @@ st.write(
 # SCIENTIFIC LIMITATION
 # ============================================================
 st.warning(
-    "Scientific Limitation: This system provides remote-sensing-based "
+    "⚠️ Scientific Limitation: This system provides remote-sensing-based "
     "water and spectral indicators. NDWI, MNDWI and Sentinel-2 reflectance "
     "cannot directly confirm laboratory parameters such as pH, BOD, COD, "
     "dissolved oxygen, heavy metals or microbial contamination. Therefore, "
     "the results should be interpreted as satellite-based indicators and "
-    "not as laboratory-confirmed pollution measurements.",
-    icon=":material/science:",
+    "not as laboratory-confirmed pollution measurements."
 )
 
 # ============================================================
@@ -467,10 +463,7 @@ if mode == "Validated Lake":
         selected_mask = mask_path
 
     fallback_analysis = selected_analysis
-    check_now = st.sidebar.button(
-        "Check for newer imagery", key="refresh_validated",
-        type="primary", icon=":material/refresh:",
-    )
+    check_now = st.sidebar.button("Check for newer imagery", key="refresh_validated")
     st.sidebar.caption("Automatically checks every 6 hours while in use.")
     recent_result = None
     try:
@@ -512,9 +505,7 @@ else:
         "Study Area Buffer (km)", min_value=1.0, max_value=20.0,
         value=float(DEFAULT_BUFFER_KM), step=1.0,
     )
-    analyze_custom = st.sidebar.button(
-        "Analyze Custom Lake", type="primary", icon=":material/satellite_alt:",
-    )
+    analyze_custom = st.sidebar.button("Analyze Custom Lake")
     st.sidebar.caption("Uses recent imagery. Automatically rechecks every 6 hours while in use.")
     custom_request = (
         custom_name.strip() or "Custom Lake", float(custom_latitude),
@@ -1151,7 +1142,7 @@ if (
     ):
 
         assessment_text = (
-            "Strong positive water spectral response "
+            "🟢 Strong positive water spectral response "
             "in the current satellite observation."
         )
 
@@ -1161,26 +1152,25 @@ if (
     ):
 
         assessment_text = (
-            "Moderate water spectral response "
+            "🟡 Moderate water spectral response "
             "in the current satellite observation."
         )
 
     else:
 
         assessment_text = (
-            "Relatively weak water spectral response "
+            "🔴 Relatively weak water spectral response "
             "in the current satellite observation."
         )
 
 else:
 
     assessment_text = (
-        "Spectral assessment is unavailable."
+        "⚪ Spectral assessment is unavailable."
     )
 
 st.info(
-    assessment_text,
-    icon=":material/water_drop:",
+    assessment_text
 )
 
 st.caption(
