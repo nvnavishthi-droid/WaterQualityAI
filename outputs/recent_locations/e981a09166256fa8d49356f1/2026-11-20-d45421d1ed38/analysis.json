@@ -1,0 +1,55 @@
+{
+  "study_area": "Sholavaram Lake",
+  "latitude": 13.238,
+  "longitude": 80.163,
+  "buffer_km": 5.0,
+  "sentinel2": {
+    "collection": "COPERNICUS/S2_SR_HARMONIZED",
+    "image_id": "COPERNICUS/S2_SR_HARMONIZED/20261120T050111_20261120T051055_T44PMV",
+    "image_date": "2026-11-20",
+    "cloud_percentage": 0.040793,
+    "coverage_percentage": 100,
+    "selection_rule": "Newest scene with >=90% study coverage, <20% scene cloud and <=5% local cloud/shadow; unusable pixels excluded",
+    "local_cloud_percentage": 0,
+    "search_start": "2026-06-12",
+    "search_end": "2026-12-10"
+  },
+  "water_detection": {
+    "threshold": "NDWI > 0.0",
+    "water_pixels": 70359.92549019608,
+    "total_pixels": 990147.2117647075,
+    "water_area_percentage": 7.106006526524055
+  },
+  "indices": {
+    "NDWI": {
+      "minimum": 0.00020554984583761563,
+      "maximum": 0.940983606557377,
+      "mean": 0.38601786025676765
+    },
+    "MNDWI": {
+      "minimum": -0.4193806193806194,
+      "maximum": 0.8676099039919151,
+      "mean": 0.42903947160670236
+    }
+  },
+  "spectral_bands": {
+    "B3_green": {
+      "mean": 768.8501968018984
+    },
+    "B4_red": {
+      "mean": 591.3796557319837
+    },
+    "B8_nir": {
+      "mean": 426.1830882874408
+    },
+    "B11_swir": {
+      "mean": 435.8089344236288
+    }
+  },
+  "processing": {
+    "policy_version": 1,
+    "processed_at": "2026-12-09T07:52:37.606928+00:00",
+    "cloud_shadow_masked": true,
+    "index_statistics_scale_m": 20
+  }
+}

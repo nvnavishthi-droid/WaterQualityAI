@@ -1,0 +1,55 @@
+{
+  "study_area": "Puzhal Lake",
+  "latitude": 13.19,
+  "longitude": 80.17,
+  "buffer_km": 5.0,
+  "sentinel2": {
+    "collection": "COPERNICUS/S2_SR_HARMONIZED",
+    "image_id": "COPERNICUS/S2_SR_HARMONIZED/20261120T050111_20261120T051055_T44PMV",
+    "image_date": "2026-11-20",
+    "cloud_percentage": 0.040793,
+    "coverage_percentage": 99.99837772627716,
+    "selection_rule": "Newest scene with >=90% study coverage, <20% scene cloud and <=5% local cloud/shadow; unusable pixels excluded",
+    "local_cloud_percentage": 0,
+    "search_start": "2026-06-12",
+    "search_end": "2026-12-10"
+  },
+  "water_detection": {
+    "threshold": "NDWI > 0.0",
+    "water_pixels": 222931.69019607853,
+    "total_pixels": 990122.9450980434,
+    "water_area_percentage": 22.515556406381787
+  },
+  "indices": {
+    "NDWI": {
+      "minimum": 0.00020173492031470649,
+      "maximum": 1,
+      "mean": 0.38403365790345756
+    },
+    "MNDWI": {
+      "minimum": -0.41551849166062366,
+      "maximum": 0.8641284061216872,
+      "mean": 0.4857401298129975
+    }
+  },
+  "spectral_bands": {
+    "B3_green": {
+      "mean": 571.2904719243429
+    },
+    "B4_red": {
+      "mean": 431.1711632308867
+    },
+    "B8_nir": {
+      "mean": 278.80274878852345
+    },
+    "B11_swir": {
+      "mean": 217.59400452569156
+    }
+  },
+  "processing": {
+    "policy_version": 1,
+    "processed_at": "2026-12-09T07:51:52.858873+00:00",
+    "cloud_shadow_masked": true,
+    "index_statistics_scale_m": 20
+  }
+}

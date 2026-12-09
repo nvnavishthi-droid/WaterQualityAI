@@ -1,0 +1,55 @@
+{
+  "study_area": "Poondi Lake",
+  "latitude": 13.35,
+  "longitude": 79.92,
+  "buffer_km": 5.0,
+  "sentinel2": {
+    "collection": "COPERNICUS/S2_SR_HARMONIZED",
+    "image_id": "COPERNICUS/S2_SR_HARMONIZED/20261120T050111_20261120T051055_T44PLV",
+    "image_date": "2026-11-20",
+    "cloud_percentage": 0.05305,
+    "coverage_percentage": 99.99848093855313,
+    "selection_rule": "Newest scene with >=90% study coverage, <20% scene cloud and <=5% local cloud/shadow; unusable pixels excluded",
+    "local_cloud_percentage": 0,
+    "search_start": "2026-06-12",
+    "search_end": "2026-12-10"
+  },
+  "water_detection": {
+    "threshold": "NDWI > 0.0",
+    "water_pixels": 24268.690196078427,
+    "total_pixels": 990278.2509803916,
+    "water_area_percentage": 2.4506940521062672
+  },
+  "indices": {
+    "NDWI": {
+      "minimum": 0.00041407867494824016,
+      "maximum": 1,
+      "mean": 0.4961012439408572
+    },
+    "MNDWI": {
+      "minimum": -0.3678211310828584,
+      "maximum": 0.8202401372212693,
+      "mean": 0.41471934023623946
+    }
+  },
+  "spectral_bands": {
+    "B3_green": {
+      "mean": 540.8815124377027
+    },
+    "B4_red": {
+      "mean": 434.2593736275428
+    },
+    "B8_nir": {
+      "mean": 239.8790648604561
+    },
+    "B11_swir": {
+      "mean": 260.92485617329595
+    }
+  },
+  "processing": {
+    "policy_version": 1,
+    "processed_at": "2026-12-09T07:51:12.582390+00:00",
+    "cloud_shadow_masked": true,
+    "index_statistics_scale_m": 20
+  }
+}

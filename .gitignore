@@ -10,3 +10,6 @@ env/
 .env.*
 !.env.example
 /outputs/images.npy
+
+# Incomplete refresh generations must never be committed.
+/outputs/recent_locations/**/.pending-*

@@ -6,7 +6,7 @@ Satellite-based water monitoring, spectral analysis, and lake research using Sen
 
 ## Overview
 
-WaterQualityAI helps users inspect water regions, compare satellite indicators across lakes, and explore changes over time. The Streamlit dashboard combines saved lake analyses with on-demand processing for custom coordinates.
+WaterQualityAI helps users inspect water regions, compare satellite indicators across lakes, and explore changes over time. The Streamlit dashboard retrieves recent usable satellite observations for the four study lakes and custom coordinates. It keeps the saved 2025 research datasets for historical comparison.
 
 The current study covers **Chembarambakkam, Puzhal, Poondi, and Sholavaram lakes** in Tamil Nadu, India. Saved research outputs contain **24 historical observations**, with six observations per lake during 2025.
 
@@ -16,7 +16,7 @@ The current study covers **Chembarambakkam, Puzhal, Poondi, and Sholavaram lakes
 
 | Capability | What it provides |
 | --- | --- |
-| Saved lake analysis | Location details, acquisition metadata, satellite images, and water masks for four study lakes |
+| Recent lake analysis | Automatically refreshed satellite images, acquisition dates, water masks and matching indicators for four study lakes |
 | Custom-location analysis | Sentinel-2 image selection and satellite processing from a lake name, coordinates, and study buffer |
 | Water detection | A water mask based on `NDWI > 0`, plus the percentage of analyzed pixels classified as water |
 | Spectral analysis | NDWI, MNDWI, and mean green, red, near-infrared, and shortwave-infrared band values over detected water |
@@ -25,7 +25,7 @@ The current study covers **Chembarambakkam, Puzhal, Poondi, and Sholavaram lakes
 | Historical research | Observation histories, indicator trends, descriptive changes, and unusual temporal variations |
 | Model readiness | Assessment of available satellite predictors and the ground-truth data needed for future modeling |
 
-Custom-location results are held in the current Streamlit session. Multi-lake comparisons and research panels read previously generated files; analyzing a custom location does not automatically add it to those datasets.
+Recent results for both named and custom locations are cached on the application server as complete scene bundles. Changing custom coordinates clears the displayed selection until Analyze Custom Lake is clicked. Historical multi-lake comparisons and research panels continue to read the saved 2025 files; recent analysis does not automatically append to those research datasets.
 
 ## How it works
 
@@ -36,7 +36,7 @@ Lake coordinates and study buffer
 Sentinel-2 image search through Google Earth Engine
                 |
                 v
-Candidate selection using scene cloud cover and region coverage
+Newest usable scene selected using coverage and local cloud/shadow screening
                 |
                 v
 NDWI water mask -> MNDWI and spectral statistics
@@ -75,7 +75,19 @@ The collection stores spectral bands as scaled integers, with surface reflectanc
 
 ### Image selection
 
-Custom-location analysis searches the configured date window, filters scenes to less than 20% scene cloud cover, and examines up to 15 candidates ordered by cloud cover. It prefers candidates with at least 90% reported coverage, choosing the lowest-cloud candidate among them. If none meets that coverage criterion, it selects the candidate with the highest reported coverage.
+Both analysis modes search a rolling 180-day window ending after the current UTC day. Candidates must have less than 20% scene cloud cover, at least 90% study-region coverage and no more than 5% local cloud/shadow coverage. The newest passing acquisition wins. Scene Classification Layer (SCL) flags exclude unusable pixels from both the measurements and visualizations. Index and spectral means use a 20 m reduction; water coverage uses 10 m.
+
+Each location is checked at most once every six hours. An open dashboard checks the refresh deadline every five minutes. **Check for newer imagery** forces a catalog check immediately, while an unchanged scene reuses its existing images and measurements. The server cache keeps each image, water mask and analysis together and publishes only complete generations. Failed requests retain the previous complete result and show a warning with the original acquisition date. Failures retry after ten minutes or immediately on a manual check. Without a recent cached result, the four saved lake pages fall back to their explicitly labelled historical observations.
+
+Acquisition dates can be older than today because of satellite revisits, processing delay and cloud cover. A successful check does not change the acquisition date.
+
+To preload or externally schedule a refresh of all four lakes, using the same Earth Engine credentials as the app:
+
+```bash
+python refresh_lakes.py --force
+```
+
+The application refreshes on access, so an external scheduler is optional. Streamlit Community Cloud cache files can disappear on restart; the included complete snapshots provide a fallback and the application checks Earth Engine again when due.
 
 The study region is the bounding rectangle of a buffered point. It is not a delineated lake boundary.
 
@@ -83,7 +95,7 @@ The study region is the bounding rectangle of a buffered point. It is not a deli
 
 ### 1. Prepare the environment
 
-Use a Python version supported by TensorFlow on your operating system. The dependency files are currently unpinned, so this project does not specify a fully reproducible package environment.
+Use a Python version supported by TensorFlow on your operating system. Use Python 3.11 or newer for the refresh CLI. Most dependencies are unpinned, so this project does not specify a fully reproducible package environment.
 
 Clone the repository and install the dashboard dependencies:
 
@@ -145,23 +157,27 @@ Restart Streamlit, choose **Custom Lake**, enter a name, latitude, longitude, an
 
 ## Configuration
 
-These values are defined near the top of `waterqualityai_final.py`:
+Application settings are in `waterqualityai_final.py`; refresh and screening settings are in `satellite_refresh.py`:
 
 | Setting | Bundled value | Meaning |
 | --- | --- | --- |
 | `GEE_PROJECT` | `waterqualityai-504507` | Google Cloud project used for Earth Engine requests |
 | `SENTINEL_COLLECTION` | `COPERNICUS/S2_SR_HARMONIZED` | Satellite collection |
-| `START_DATE` | `2025-01-01` | Inclusive start of the image search |
-| `END_DATE` | `2026-01-01` | Exclusive end of the image search |
-| `MAX_CLOUD` | `20` | Custom search requires scene cloud cover below this percentage |
+| `LOOKBACK_DAYS` | `180` | Rolling search ending after today in UTC |
+| `REFRESH_SECONDS` | `21600` | Six-hour interval between successful imagery checks |
+| `RETRY_SECONDS` | `600` | Ten-minute retry after a failed check |
+| `MAX_SCENE_CLOUD` | `20` | Scene cloud percentage must be below this value |
+| `MAX_LOCAL_CLOUD` | `5` | Maximum cloud/shadow percentage over the study region |
+| `MIN_COVERAGE` | `90` | Minimum valid study-region coverage percentage |
 | `NDWI_THRESHOLD` | `0.0` | Pixels above this value are classified as water |
 | `DEFAULT_BUFFER_KM` | `5` | Initial study buffer in kilometers |
-| `OUTPUT_ROOT` | `outputs/locations` | Saved per-lake analysis directory |
+| `OUTPUT_ROOT` | `outputs/locations` | Original lake definitions and historical fallback |
+| `RECENT_OUTPUT_ROOT` | `outputs/recent_locations` | Complete recent image/analysis bundles and freshness receipts |
 | `MODEL_PATH` | `models/water_quality_cnn.keras` | Saved Keras land-cover model |
 
-Research scripts maintain their own configuration values. Updating the dashboard's dates or project ID does not update those scripts or regenerate saved results.
+Research scripts maintain their own configuration values. Updating the dashboard's project ID or refresh policy does not update those scripts or regenerate historical results.
 
-## Saved study results
+## Historical study results (2025)
 
 The following values come from the bundled [final lake summary](outputs/phase51_2/phase51_2_final_lake_summary.csv). NDWI and MNDWI are mean values over detected water pixels.
 
@@ -187,6 +203,8 @@ The repository contains:
 ```text
 WaterQualityAI/
 ├── waterqualityai_final.py            # Current integrated dashboard
+├── satellite_refresh.py               # Rolling scene search and atomic result cache
+├── refresh_lakes.py                   # Preload/refresh all four study lakes
 ├── app.py                            # Earlier dashboard using Phase 38 outputs
 ├── requirements.txt                  # Dashboard dependencies
 ├── requirements-research.txt         # Training, plotting, and dashboard dependencies
@@ -314,12 +332,13 @@ Saved research panels read the bundled result files. Deploying code or analyzing
 | Research sections are unavailable | Restore the expected saved CSV/JSON files under `outputs/`; custom analysis does not regenerate them. |
 | `cv2`, `sklearn`, or `matplotlib` is missing | Install the additional research dependencies; they are not listed in the dashboard requirements. |
 | `outputs/images.npy` is missing | Run `python preprocessing/prepare_dataset.py`; the large generated array is excluded from Git and is rebuilt from the included images. |
-| Results still show 2025 | The bundled date range is fixed to 2025. Update the relevant scripts and regenerate the affected outputs. |
+| A lake page shows historical data | Check Earth Engine credentials and connectivity, then click Check for newer imagery. Historical charts intentionally retain the 2025 research dataset. |
+| A recent image is not dated today | Newer acquisitions may be unavailable, cloudy or below the coverage threshold. Inspect Image Date and Last successful imagery check. |
 
 ## Scientific limitations
 
 - **No measured water-quality targets:** the current dataset has no laboratory or field target measurements for supervised water-quality modeling.
-- **Cloud and coverage uncertainty:** scene-level cloud filtering is not a per-pixel cloud/shadow mask. The custom path's coverage estimate is not an independent check of complete, cloud-free region coverage.
+- **Cloud and coverage uncertainty:** recent analyses apply SCL cloud/shadow screening and mask unusable pixels. SCL classification and coverage thresholds can still miss cloud edges, haze and other artifacts; they do not replace independent visual or field validation. Historical 2025 files retain their original processing.
 - **Region geometry:** a buffered bounding rectangle may contain land, settlements, and other water bodies. Water percentages and CNN predictions describe that region.
 - **Temporal comparability:** acquisition dates, seasonal effects, mixed pixels, and irregular observation intervals affect comparisons. Anomaly scores use consecutive changes without normalizing by elapsed days.
 - **Small historical sample:** six observations per lake provide limited evidence for anomaly thresholds or long-term trends.

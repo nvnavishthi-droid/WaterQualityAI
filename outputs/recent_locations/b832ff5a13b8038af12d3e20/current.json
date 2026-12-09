@@ -1,0 +1,13 @@
+{
+  "attempted_at": "2026-12-09T07:51:52.858873+00:00",
+  "generation": "2026-11-20-3a71813fcec3",
+  "sha256": {
+    "analysis.json": "c9dbf66ccfc8a3fa44a7ab5812322adb1606937acb5a771280b0c1e61a358026",
+    "rgb.png": "5505d7d6f64ccd9dacd09dcb9d2a8835c5d0482feb4e37f3061dae3b3e26117a",
+    "water_mask.png": "c153ce04a7fee83a026b8a87e5b86f722a722c28effa718b24a7f2e1981f761e"
+  },
+  "image_id": "COPERNICUS/S2_SR_HARMONIZED/20261120T050111_20261120T051055_T44PMV",
+  "policy_version": 1,
+  "checked_at": "2026-12-09T07:51:52.858873+00:00",
+  "error": null
+}

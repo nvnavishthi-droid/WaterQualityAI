@@ -2,14 +2,17 @@ import streamlit as st
 import os
 import json
 import re
-import tempfile
-import requests
+import time
+from datetime import datetime, timezone
 import numpy as np
 import pandas as pd
-import rasterio
 import ee
 from PIL import Image
 from google.oauth2.credentials import Credentials
+from satellite_refresh import (
+    ObservationService, RefreshError, SENTINEL_COLLECTION,
+    REFRESH_SECONDS, RETRY_SECONDS, next_check_at,
+)
 
 # Stable single-image TensorFlow inference on macOS.
 os.environ.setdefault("OMP_NUM_THREADS", "1")
@@ -37,13 +40,7 @@ st.set_page_config(
 # CONFIGURATION
 # ============================================================
 GEE_PROJECT = "waterqualityai-504507"
-SENTINEL_COLLECTION = "COPERNICUS/S2_SR_HARMONIZED"
-
-START_DATE = "2025-01-01"
-END_DATE = "2026-01-01"
-
-MAX_CLOUD = 20
-NDWI_THRESHOLD = 0.0
+RECENT_OUTPUT_ROOT = "outputs/recent_locations"
 DEFAULT_BUFFER_KM = 5
 
 OUTPUT_ROOT = "outputs/locations"
@@ -161,606 +158,32 @@ def initialize_gee():
         return False, str(e)
 
 
-def find_best_sentinel_image(
-    latitude,
-    longitude,
-    buffer_km
-):
-    point = ee.Geometry.Point(
-        [
-            longitude,
-            latitude
-        ]
-    )
+@st.cache_resource
+def get_observation_service():
+    return ObservationService(RECENT_OUTPUT_ROOT, initialize_gee)
 
-    study_region = (
-        point
-        .buffer(buffer_km * 1000)
-        .bounds()
-    )
 
-    collection = (
-        ee.ImageCollection(
-            SENTINEL_COLLECTION
+def use_recent_observation(result):
+    st.session_state["next_satellite_check"] = next_check_at(result)
+    if result.get("refresh_error"):
+        st.warning(
+            "The latest imagery check could not complete. Showing the last "
+            "successfully processed observation, with its original acquisition date."
         )
-        .filterBounds(point)
-        .filterDate(
-            START_DATE,
-            END_DATE
-        )
-        .filter(
-            ee.Filter.lt(
-                "CLOUDY_PIXEL_PERCENTAGE",
-                MAX_CLOUD
-            )
-        )
-        .sort(
-            "CLOUDY_PIXEL_PERCENTAGE"
-        )
+    return (
+        result["analysis"], result["rgb_png"], result["water_mask_png"],
+        np.asarray(Image.open(result["rgb_png"]).convert("RGB"), dtype=np.uint8),
     )
 
-    image_count = collection.size().getInfo()
 
-    if image_count == 0:
-        return None
+@st.fragment(run_every=300)
+def automatic_satellite_refresh():
+    # The timer also checks for new imagery while a dashboard stays open.
+    due = st.session_state.get("next_satellite_check")
+    if due and time.time() >= due:
+        st.session_state["next_satellite_check"] = time.time() + RETRY_SECONDS
+        st.rerun(scope="app")
 
-    candidate_count = min(
-        image_count,
-        15
-    )
-
-    image_list = collection.toList(
-        candidate_count
-    )
-
-    candidates = []
-
-    for i in range(candidate_count):
-        try:
-            candidate = ee.Image(
-                image_list.get(i)
-            )
-
-            image_id = candidate.id().getInfo()
-
-            cloud = safe_float(
-                candidate.get(
-                    "CLOUDY_PIXEL_PERCENTAGE"
-                ).getInfo()
-            )
-
-            coverage_value = (
-                candidate
-                .select("B4")
-                .mask()
-                .reduceRegion(
-                    reducer=ee.Reducer.mean(),
-                    geometry=study_region,
-                    scale=10,
-                    maxPixels=1e9,
-                    bestEffort=True
-                )
-                .get("B4")
-                .getInfo()
-            )
-
-            coverage = (
-                0
-                if coverage_value is None
-                else float(coverage_value) * 100
-            )
-
-            image_date = (
-                candidate
-                .date()
-                .format(
-                    "YYYY-MM-dd"
-                )
-                .getInfo()
-            )
-
-            candidates.append(
-                {
-                    "image": candidate,
-                    "image_id": image_id,
-                    "image_date": image_date,
-                    "cloud": cloud,
-                    "coverage": coverage
-                }
-            )
-
-        except Exception:
-            continue
-
-    if not candidates:
-        return None
-
-    high_coverage = [
-        item
-        for item in candidates
-        if (
-            item["coverage"] is not None
-            and item["coverage"] >= 90
-        )
-    ]
-
-    if high_coverage:
-        best = min(
-            high_coverage,
-            key=lambda x: (
-                x["cloud"]
-                if x["cloud"] is not None
-                else 999
-            )
-        )
-
-        selection_rule = (
-            "Coverage >= 90%, then lowest cloud cover"
-        )
-
-    else:
-        best = max(
-            candidates,
-            key=lambda x: (
-                x["coverage"]
-                if x["coverage"] is not None
-                else 0
-            )
-        )
-
-        selection_rule = (
-            "Highest available coverage"
-        )
-
-    best["study_region"] = study_region
-    best["point"] = point
-    best["image_count"] = image_count
-    best["selection_rule"] = selection_rule
-
-    return best
-
-def create_live_analysis(
-    image,
-    study_region,
-    study_area,
-    latitude,
-    longitude,
-    buffer_km,
-    image_date,
-    cloud_percentage,
-    coverage_percentage,
-    image_id,
-    selection_rule
-):
-    green = image.select(
-        "B3"
-    )
-
-    red = image.select(
-        "B4"
-    )
-
-    nir = image.select(
-        "B8"
-    )
-
-    swir = image.select(
-        "B11"
-    )
-
-    ndwi = (
-        green
-        .subtract(nir)
-        .divide(
-            green.add(nir)
-        )
-        .rename("NDWI")
-    )
-
-    mndwi = (
-        green
-        .subtract(swir)
-        .divide(
-            green.add(swir)
-        )
-        .rename("MNDWI")
-    )
-
-    water_mask = (
-        ndwi
-        .gt(NDWI_THRESHOLD)
-        .rename("water")
-    )
-
-    water_pixels = safe_float(
-        water_mask
-        .reduceRegion(
-            reducer=ee.Reducer.sum(),
-            geometry=study_region,
-            scale=10,
-            maxPixels=1e9,
-            bestEffort=True
-        )
-        .get("water")
-        .getInfo()
-    )
-
-    valid_pixels = (
-        ee.Image.constant(1)
-        .rename("pixels")
-        .updateMask(
-            image.select("B4").mask()
-        )
-    )
-
-    total_pixels = safe_float(
-        valid_pixels
-        .reduceRegion(
-            reducer=ee.Reducer.count(),
-            geometry=study_region,
-            scale=10,
-            maxPixels=1e9,
-            bestEffort=True
-        )
-        .get("pixels")
-        .getInfo()
-    )
-
-    if (
-        water_pixels is not None
-        and total_pixels is not None
-        and total_pixels > 0
-    ):
-        water_percentage = (
-            water_pixels
-            / total_pixels
-            * 100
-        )
-    else:
-        water_percentage = None
-
-    ndwi_stats = (
-        ndwi
-        .updateMask(water_mask)
-        .reduceRegion(
-            reducer=(
-                ee.Reducer.mean()
-                .combine(
-                    reducer2=ee.Reducer.minMax(),
-                    sharedInputs=True
-                )
-            ),
-            geometry=study_region,
-            scale=10,
-            maxPixels=1e9,
-            bestEffort=True
-        )
-        .getInfo()
-        or {}
-    )
-
-    mndwi_stats = (
-        mndwi
-        .updateMask(water_mask)
-        .reduceRegion(
-            reducer=(
-                ee.Reducer.mean()
-                .combine(
-                    reducer2=ee.Reducer.minMax(),
-                    sharedInputs=True
-                )
-            ),
-            geometry=study_region,
-            scale=20,
-            maxPixels=1e9,
-            bestEffort=True
-        )
-        .getInfo()
-        or {}
-    )
-
-    spectral_stats = (
-        ee.Image.cat(
-            [
-                green.rename("B3"),
-                red.rename("B4"),
-                nir.rename("B8"),
-                swir.rename("B11")
-            ]
-        )
-        .updateMask(water_mask)
-        .reduceRegion(
-            reducer=ee.Reducer.mean(),
-            geometry=study_region,
-            scale=10,
-            maxPixels=1e9,
-            bestEffort=True
-        )
-        .getInfo()
-        or {}
-    )
-
-    return {
-        "study_area": study_area,
-        "latitude": latitude,
-        "longitude": longitude,
-        "buffer_km": buffer_km,
-        "sentinel2": {
-            "collection": SENTINEL_COLLECTION,
-            "image_id": (
-                SENTINEL_COLLECTION
-                + "/"
-                + image_id
-            ),
-            "image_date": image_date,
-            "cloud_percentage": cloud_percentage,
-            "coverage_percentage": coverage_percentage,
-            "selection_rule": selection_rule
-        },
-        "water_detection": {
-            "threshold": (
-                f"NDWI > {NDWI_THRESHOLD}"
-            ),
-            "water_pixels": water_pixels,
-            "total_pixels": total_pixels,
-            "water_area_percentage": (
-                water_percentage
-            )
-        },
-        "indices": {
-            "NDWI": {
-                "minimum": safe_float(
-                    ndwi_stats.get(
-                        "NDWI_min"
-                    )
-                ),
-                "maximum": safe_float(
-                    ndwi_stats.get(
-                        "NDWI_max"
-                    )
-                ),
-                "mean": safe_float(
-                    ndwi_stats.get(
-                        "NDWI_mean"
-                    )
-                )
-            },
-            "MNDWI": {
-                "minimum": safe_float(
-                    mndwi_stats.get(
-                        "MNDWI_min"
-                    )
-                ),
-                "maximum": safe_float(
-                    mndwi_stats.get(
-                        "MNDWI_max"
-                    )
-                ),
-                "mean": safe_float(
-                    mndwi_stats.get(
-                        "MNDWI_mean"
-                    )
-                )
-            }
-        },
-        "spectral_bands": {
-            "B3_green": {
-                "mean": safe_float(
-                    spectral_stats.get(
-                        "B3"
-                    )
-                )
-            },
-            "B4_red": {
-                "mean": safe_float(
-                    spectral_stats.get(
-                        "B4"
-                    )
-                )
-            },
-            "B8_nir": {
-                "mean": safe_float(
-                    spectral_stats.get(
-                        "B8"
-                    )
-                )
-            },
-            "B11_swir": {
-                "mean": safe_float(
-                    spectral_stats.get(
-                        "B11"
-                    )
-                )
-            }
-        }
-    }
-
-def download_visual_images(
-    image,
-    study_region
-):
-    rgb_visualization = (
-        image
-        .select(
-            [
-                "B4",
-                "B3",
-                "B2"
-            ]
-        )
-        .visualize(
-            bands=[
-                "B4",
-                "B3",
-                "B2"
-            ],
-            min=0,
-            max=3000
-        )
-    )
-
-    water_mask = (
-        image
-        .select("B3")
-        .subtract(
-            image.select("B8")
-        )
-        .divide(
-            image.select("B3").add(
-                image.select("B8")
-            )
-        )
-        .gt(NDWI_THRESHOLD)
-        .rename("water")
-    )
-
-    rgb_url = (
-        rgb_visualization
-        .getDownloadURL(
-            {
-                "scale": 10,
-                "region": study_region,
-                "format": "GEO_TIFF"
-            }
-        )
-    )
-
-    mask_url = (
-        water_mask
-        .getDownloadURL(
-            {
-                "scale": 10,
-                "region": study_region,
-                "format": "GEO_TIFF"
-            }
-        )
-    )
-
-    temp_dir = tempfile.mkdtemp(
-        prefix="waterqualityai_"
-    )
-
-    rgb_tif = os.path.join(
-        temp_dir,
-        "rgb.tif"
-    )
-
-    mask_tif = os.path.join(
-        temp_dir,
-        "mask.tif"
-    )
-
-    rgb_png = os.path.join(
-        temp_dir,
-        "rgb.png"
-    )
-
-    mask_png = os.path.join(
-        temp_dir,
-        "mask.png"
-    )
-
-    response = requests.get(
-        rgb_url,
-        timeout=180
-    )
-
-    if response.status_code != 200:
-        raise RuntimeError(
-            "RGB satellite image download failed."
-        )
-
-    with open(
-        rgb_tif,
-        "wb"
-    ) as file:
-        file.write(
-            response.content
-        )
-
-    response = requests.get(
-        mask_url,
-        timeout=180
-    )
-
-    if response.status_code != 200:
-        raise RuntimeError(
-            "Water mask download failed."
-        )
-
-    with open(
-        mask_tif,
-        "wb"
-    ) as file:
-        file.write(
-            response.content
-        )
-
-    with rasterio.open(
-        rgb_tif
-    ) as src:
-        rgb_array = src.read()
-
-    rgb_array = np.transpose(
-        rgb_array,
-        (1, 2, 0)
-    )
-
-    rgb_array = np.clip(
-        rgb_array,
-        0,
-        255
-    ).astype(
-        np.uint8
-    )
-
-    Image.fromarray(
-        rgb_array,
-        mode="RGB"
-    ).save(
-        rgb_png
-    )
-
-    with rasterio.open(
-        mask_tif
-    ) as src:
-        mask_array = src.read(1)
-
-    binary_mask = (
-        mask_array > 0
-    ).astype(
-        np.uint8
-    )
-
-    water_display = np.ones(
-        (
-            binary_mask.shape[0],
-            binary_mask.shape[1],
-            3
-        ),
-        dtype=np.uint8
-    ) * 255
-
-    water_display[
-        binary_mask == 1
-    ] = [
-        0,
-        100,
-        255
-    ]
-
-    Image.fromarray(
-        water_display,
-        mode="RGB"
-    ).save(
-        mask_png
-    )
-
-    return {
-        "rgb_png": rgb_png,
-        "water_mask_png": mask_png,
-        "rgb_array": rgb_array
-    }
 
 def run_cnn(
     rgb_array,
@@ -888,8 +311,8 @@ st.subheader(
 
 st.write(
     "Select a validated lake or enter a custom lake location. "
-    "For custom locations, Google Earth Engine dynamically retrieves "
-    "a suitable Sentinel-2 image and performs the water analysis."
+    "Google Earth Engine retrieves the newest usable Sentinel-2 scene "
+    "and matching water analysis for both saved lakes and custom locations."
 )
 
 # ============================================================
@@ -1039,261 +462,69 @@ if mode == "Validated Lake":
     ):
         selected_mask = mask_path
 
-    selected_source = (
-        "Validated satellite dataset"
-    )
-
-    if selected_rgb is not None:
-        try:
-            selected_cnn = np.asarray(
-                Image.open(
-                    selected_rgb
-                ).convert("RGB"),
-                dtype=np.uint8
+    fallback_analysis = selected_analysis
+    check_now = st.sidebar.button("Check for newer imagery", key="refresh_validated")
+    st.sidebar.caption("Automatically checks every 6 hours while in use.")
+    recent_result = None
+    try:
+        with st.spinner("Checking recent Sentinel-2 imagery..."):
+            recent_result = get_observation_service().get(
+                selected_name, float(fallback_analysis["latitude"]),
+                float(fallback_analysis["longitude"]),
+                float(fallback_analysis.get("buffer_km", DEFAULT_BUFFER_KM)),
+                force=check_now,
             )
-        except Exception:
-            selected_cnn = None
+        selected_analysis, selected_rgb, selected_mask, selected_cnn = use_recent_observation(recent_result)
+        selected_source = "Recent Sentinel-2 observation"
+    except (RefreshError, OSError, ValueError, KeyError) as exc:
+        selected_source = "Saved historical observation"
+        st.session_state["next_satellite_check"] = time.time() + RETRY_SECONDS
+        st.warning(
+            "Recent imagery is temporarily unavailable. Showing the saved historical "
+            "observation below. Its acquisition date has not been changed. "
+            "Use 'Check for newer imagery' to retry."
+        )
+        if selected_rgb is not None:
+            selected_cnn = np.asarray(Image.open(selected_rgb).convert("RGB"), dtype=np.uint8)
 
 # ============================================================
 # CUSTOM LAKE MODE
 # ============================================================
 else:
-
-    st.sidebar.markdown(
-        "### Custom Location"
-    )
-
-    custom_name = st.sidebar.text_input(
-        "Lake Name",
-        value="My Custom Lake"
-    )
-
+    st.sidebar.markdown("### Custom Location")
+    custom_name = st.sidebar.text_input("Lake Name", value="My Custom Lake")
     custom_latitude = st.sidebar.number_input(
-        "Latitude",
-        min_value=-90.0,
-        max_value=90.0,
-        value=13.0000,
-        step=0.001,
-        format="%.6f"
+        "Latitude", min_value=-90.0, max_value=90.0, value=13.0000,
+        step=0.001, format="%.6f",
     )
-
     custom_longitude = st.sidebar.number_input(
-        "Longitude",
-        min_value=-180.0,
-        max_value=180.0,
-        value=80.0000,
-        step=0.001,
-        format="%.6f"
+        "Longitude", min_value=-180.0, max_value=180.0, value=80.0000,
+        step=0.001, format="%.6f",
     )
-
     custom_buffer = st.sidebar.number_input(
-        "Study Area Buffer (km)",
-        min_value=1.0,
-        max_value=20.0,
-        value=float(
-            DEFAULT_BUFFER_KM
-        ),
-        step=1.0
+        "Study Area Buffer (km)", min_value=1.0, max_value=20.0,
+        value=float(DEFAULT_BUFFER_KM), step=1.0,
     )
-
-    analyze_custom = st.sidebar.button(
-        "🚀 Analyze Custom Lake"
+    analyze_custom = st.sidebar.button("Analyze Custom Lake")
+    st.sidebar.caption("Uses recent imagery. Automatically rechecks every 6 hours while in use.")
+    custom_request = (
+        custom_name.strip() or "Custom Lake", float(custom_latitude),
+        float(custom_longitude), float(custom_buffer),
     )
-
     if analyze_custom:
-
-        with st.spinner(
-            "Connecting to Google Earth Engine..."
-        ):
-
-            gee_ok, gee_error = (
-                initialize_gee()
-            )
-
-        if not gee_ok:
-            st.error(
-                "Google Earth Engine initialization failed."
-            )
-            st.code(
-                gee_error
-            )
-            st.stop()
-
-        if (
-            custom_name.strip() == ""
-        ):
-            custom_name = "Custom Lake"
-
-        with st.spinner(
-            "Searching Sentinel-2 satellite imagery..."
-        ):
-
-            try:
-                best = (
-                    find_best_sentinel_image(
-                        custom_latitude,
-                        custom_longitude,
-                        custom_buffer
-                    )
-                )
-
-            except Exception as e:
-                st.error(
-                    "Sentinel-2 search failed."
-                )
-                st.exception(e)
-                st.stop()
-
-        if best is None:
-            st.error(
-                "No suitable Sentinel-2 image was found "
-                "for this location."
-            )
-            st.info(
-                "Try another location or increase the "
-                "study area buffer."
-            )
-            st.stop()
-
-        image = best["image"]
-
-        with st.spinner(
-            "Processing satellite bands and water indices..."
-        ):
-
-            try:
-                selected_analysis = (
-                    create_live_analysis(
-                        image=image,
-                        study_region=best[
-                            "study_region"
-                        ],
-                        study_area=custom_name,
-                        latitude=custom_latitude,
-                        longitude=custom_longitude,
-                        buffer_km=custom_buffer,
-                        image_date=best[
-                            "image_date"
-                        ],
-                        cloud_percentage=best[
-                            "cloud"
-                        ],
-                        coverage_percentage=best[
-                            "coverage"
-                        ],
-                        image_id=best[
-                            "image_id"
-                        ],
-                        selection_rule=best[
-                            "selection_rule"
-                        ]
-                    )
-                )
-
-            except Exception as e:
-                st.error(
-                    "Satellite analysis failed."
-                )
-                st.exception(e)
-                st.stop()
-
-        with st.spinner(
-            "Creating satellite visualization..."
-        ):
-
-            try:
-                visual_output = (
-                    download_visual_images(
-                        image,
-                        best[
-                            "study_region"
-                        ]
-                    )
-                )
-
-                selected_rgb = visual_output[
-                    "rgb_png"
-                ]
-
-                selected_mask = visual_output[
-                    "water_mask_png"
-                ]
-
-                selected_cnn = np.asarray(
-                    visual_output[
-                        "rgb_array"
-                    ],
-                    dtype=np.uint8
-                )
-
-            except Exception as e:
-                st.error(
-                    "Satellite visualization failed."
-                )
-                st.exception(e)
-                st.stop()
-
-        selected_source = (
-            "Live Google Earth Engine analysis"
-        )
-
-        st.session_state[
-            "phase45_custom_analysis"
-        ] = selected_analysis
-
-        st.session_state[
-            "phase45_custom_rgb"
-        ] = selected_rgb
-
-        st.session_state[
-            "phase45_custom_mask"
-        ] = selected_mask
-
-        st.session_state[
-            "phase45_custom_cnn"
-        ] = selected_cnn
-
-    else:
-
-        selected_analysis = (
-            st.session_state.get(
-                "phase45_custom_analysis"
-            )
-        )
-
-        selected_rgb = (
-            st.session_state.get(
-                "phase45_custom_rgb"
-            )
-        )
-
-        selected_mask = (
-            st.session_state.get(
-                "phase45_custom_mask"
-            )
-        )
-
-        selected_cnn = st.session_state.get(
-            "phase45_custom_cnn"
-        )
-
-        if selected_cnn is not None:
-            selected_cnn = np.asarray(
-                selected_cnn,
-                dtype=np.uint8
-            )
-
-        selected_source = (
-            "Live Google Earth Engine analysis"
-        )
-
-        if selected_analysis is None:
-            st.info(
-                "Enter a lake name and coordinates "
-                "in the sidebar, then click "
-                "**Analyze Custom Lake**."
-            )
-            st.stop()
+        st.session_state["active_custom_request"] = custom_request
+    if st.session_state.get("active_custom_request") != custom_request:
+        st.info("Enter the lake name and coordinates, then click **Analyze Custom Lake**.")
+        st.stop()
+    try:
+        with st.spinner("Finding and processing the newest usable Sentinel-2 observation..."):
+            recent_result = get_observation_service().get(*custom_request, force=analyze_custom)
+        selected_analysis, selected_rgb, selected_mask, selected_cnn = use_recent_observation(recent_result)
+        selected_source = "Recent Google Earth Engine custom analysis"
+    except (RefreshError, OSError, ValueError) as exc:
+        st.error("Recent satellite analysis is unavailable for this location.")
+        st.info(str(exc))
+        st.stop()
 
 # ============================================================
 # CHECK ANALYSIS
@@ -1453,6 +684,14 @@ st.caption(
     f"Sentinel-2 image date: {image_date}"
 )
 
+if recent_result is not None:
+    checked = recent_result.get("last_checked_at")
+    if checked:
+        checked_label = datetime.fromisoformat(checked).astimezone(timezone.utc).strftime("%d %b %Y, %H:%M UTC")
+        st.caption(f"Last successful imagery check: {checked_label}. "
+                   "Newer scenes may be unavailable or obscured by clouds.")
+automatic_satellite_refresh()
+
 # ============================================================
 # LOCATION
 # ============================================================
@@ -1580,7 +819,7 @@ with col2:
             Image.open(
                 selected_mask
             ),
-            caption="Blue = detected water",
+            caption="Blue = detected water. Cloud and shadow pixels are excluded from recent analyses.",
             width="stretch"
         )
     else:
@@ -1754,7 +993,7 @@ if selected_cnn is not None and cnn_model is not None:
         )
         st.exception(e)
 
-elif mode == "Validated Lake":
+elif mode == "Validated Lake" and selected_source == "Saved historical observation":
 
     phase41_json = (
         "outputs/"
@@ -1976,12 +1215,11 @@ Dashboard Result""",
 # ============================================================
 st.markdown("---")
 
-st.header("Multi-Lake Analytics")
+st.header("Historical Multi-Lake Analytics (2025)")
 
 st.caption(
-    "Comparative analytics based on the validated multi-lake datasets. "
-    "This section uses existing CSV/JSON outputs and does not rerun "
-    "Google Earth Engine, Sentinel-2 processing, or CNN inference."
+    "This comparison uses the saved 2025 research datasets. Recent observations "
+    "above refresh separately; these historical charts are not current lake measurements."
 )
 
 PHASE46_VALIDATED = "outputs/phase46_1_validated_data.csv"
@@ -2024,6 +1262,7 @@ else:
 
     comparison_columns = [
         "Lake",
+        "Sentinel-2 Date",
         "Water Area %",
         "NDWI",
         "MNDWI",
